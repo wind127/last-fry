@@ -1,0 +1,1131 @@
+{
+  "baseline": {
+    "commit": "3b23b9aa98263ec432df17c832148c2634eae267",
+    "htmlSha256": "359c04f6b05b23f45e7feff6977c50315647efab8db1e8886348d0698175191f",
+    "daily": false,
+    "unchanged": [
+      "simulation",
+      "party-sim",
+      "labels"
+    ]
+  },
+  "run": {
+    "version": "working tree",
+    "htmlSha256": "6f7204ec3eaa026e58a6e4225a30fd60f7eefeb95f7286208da5ec341f34e739",
+    "mode": "full",
+    "node": "v22.17.1",
+    "platform": "win32",
+    "results": {
+      "sync-replay": true,
+      "simulation": true,
+      "play": true,
+      "layout": true,
+      "labels": true,
+      "party-sim": true,
+      "party-play": true,
+      "daily-sim": true,
+      "daily-play": true,
+      "social": true,
+      "media": true,
+      "party-media": true,
+      "daily-media": true
+    },
+    "pass": true
+  },
+  "suites": {
+    "simulation": {
+      "passed": true,
+      "checks": {
+        "fairWins": true,
+        "fairFirsts": true,
+        "rhythm": true,
+        "lateDrama": true,
+        "usefulMid": true,
+        "usefulLate": true,
+        "burstLimited": true,
+        "spacedPlayable": true,
+        "demoReplay": true,
+        "legacyReplay": true
+      },
+      "engineSha256": "1434c797183af8a94bb795cb38078a09d3e1cd65b5e4663c9f4641c41c7e3554",
+      "seedPlan": "i=1..games, seed=Math.imul(i,0x9e3779b9)>>>0, first pairs target=i%4",
+      "games": 2048,
+      "wins": [
+        530,
+        486,
+        497,
+        535
+      ],
+      "winPct": [
+        25.88,
+        23.73,
+        24.27,
+        26.12
+      ],
+      "firsts": [
+        515,
+        513,
+        494,
+        526
+      ],
+      "firstPct": [
+        25.15,
+        25.05,
+        24.12,
+        25.68
+      ],
+      "pace": {
+        "stealsHistogram": {
+          "8": 18,
+          "9": 472,
+          "10": 1277,
+          "11": 278,
+          "12": 3
+        },
+        "meanSteals": 9.891,
+        "within7to13Pct": 100,
+        "lastSecondChangePct": 79.93,
+        "slowestFirstTick": 69
+      },
+      "pairs": 512,
+      "gapFrames": 90,
+      "effects": {
+        "mid": {
+          "attempts": [
+            420
+          ],
+          "accepted": [
+            420
+          ],
+          "measure": "owner450",
+          "base": 137,
+          "boosted": 380,
+          "gains": 243,
+          "losses": 0,
+          "basePct": 26.76,
+          "boostedPct": 74.22,
+          "liftPp": 47.46
+        },
+        "late": {
+          "attempts": [
+            858
+          ],
+          "accepted": [
+            858
+          ],
+          "measure": "winner",
+          "base": 128,
+          "boosted": 395,
+          "gains": 267,
+          "losses": 0,
+          "basePct": 25,
+          "boostedPct": 77.15,
+          "liftPp": 52.15
+        },
+        "burst": {
+          "attempts": [
+            840,
+            868,
+            894
+          ],
+          "accepted": [
+            840
+          ],
+          "measure": "winner",
+          "base": 128,
+          "boosted": 383,
+          "gains": 255,
+          "losses": 0,
+          "basePct": 25,
+          "boostedPct": 74.8,
+          "liftPp": 49.8
+        },
+        "spaced": {
+          "attempts": [
+            678,
+            768,
+            858
+          ],
+          "accepted": [
+            678,
+            768,
+            858
+          ],
+          "measure": "winner",
+          "base": 128,
+          "boosted": 399,
+          "gains": 286,
+          "losses": 15,
+          "basePct": 25,
+          "boostedPct": 77.93,
+          "liftPp": 52.93
+        }
+      },
+      "perFrameInvariants": true,
+      "deterministicReplayPairs": 5,
+      "demo": {
+        "winner": 1,
+        "first": 2,
+        "firstTick": 60,
+        "lastTick": 894,
+        "owner450": 2,
+        "hold": [
+          202,
+          129,
+          297,
+          213
+        ],
+        "steals": [
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "legacy": {
+        "winner": 3,
+        "first": 0,
+        "firstTick": 61,
+        "lastTick": 893,
+        "owner450": 0,
+        "hold": [
+          211,
+          189,
+          129,
+          311
+        ],
+        "steals": [
+          2,
+          3,
+          2,
+          4
+        ]
+      }
+    },
+    "play": {
+      "suite": "play",
+      "browser": "152.0.7977.42",
+      "checks": [
+        {
+          "name": "sample-golden",
+          "pass": true,
+          "detail": {
+            "seed": 2704,
+            "lastTick": 894,
+            "owner": 1
+          }
+        },
+        {
+          "name": "timing-at-8-20-60-fps",
+          "pass": true,
+          "detail": [
+            900,
+            900,
+            900
+          ]
+        },
+        {
+          "name": "no-early-zero",
+          "pass": true
+        },
+        {
+          "name": "help-pauses-match-and-input",
+          "pass": true
+        },
+        {
+          "name": "cooldown-edge-and-three-boost-limit",
+          "pass": true
+        },
+        {
+          "name": "six-unicode-characters",
+          "pass": true
+        },
+        {
+          "name": "download-reopen-reset",
+          "pass": true
+        },
+        {
+          "name": "share-link-roundtrip",
+          "pass": true,
+          "detail": {
+            "length": 150
+          }
+        },
+        {
+          "name": "clipboard-fallback",
+          "pass": true
+        },
+        {
+          "name": "invalid-replay-falls-back",
+          "pass": true
+        },
+        {
+          "name": "old-rapid-input-replay",
+          "pass": true
+        },
+        {
+          "name": "game-without-mediarecorder",
+          "pass": true
+        }
+      ],
+      "passed": 12,
+      "failed": 0,
+      "pass": true
+    },
+    "layout": {
+      "suite": "layout",
+      "viewports": [
+        "320x568",
+        "360x640",
+        "390x844",
+        "568x320",
+        "667x375",
+        "844x390",
+        "768x1024",
+        "1024x768",
+        "1366x768"
+      ],
+      "cases": 36,
+      "states": 108,
+      "passed": 108,
+      "failed": 0,
+      "failures": [],
+      "pass": true
+    },
+    "labels": {
+      "suite": "labels",
+      "stride": 15,
+      "maxOcclusionRate": 0.01,
+      "samples": [
+        {
+          "viewport": "320x568",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "320x568",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "568x320",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "568x320",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "390x844",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "390x844",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "1366x768",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "1366x768",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        }
+      ],
+      "frames": 480,
+      "labels": 1920,
+      "occluded": 0,
+      "overlaps": 0,
+      "outside": 0,
+      "occlusionRate": 0,
+      "pass": true
+    },
+    "party-sim": {
+      "supported": true,
+      "passed": true,
+      "gamesPerCount": 512,
+      "seeds": "Math.imul(i,0x9e3779b9)>>>0 for i=1..gamesPerCount",
+      "seats": [
+        {
+          "count": 2,
+          "passed": true,
+          "wins": [
+            268,
+            244
+          ],
+          "firsts": [
+            266,
+            246
+          ],
+          "maxZ": 1.061,
+          "lastFirst": 68,
+          "avgSteals": 8.434,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0
+        },
+        {
+          "count": 3,
+          "passed": true,
+          "wins": [
+            163,
+            175,
+            174
+          ],
+          "firsts": [
+            165,
+            162,
+            185
+          ],
+          "maxZ": 1.344,
+          "lastFirst": 76,
+          "avgSteals": 11.4,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0
+        },
+        {
+          "count": 4,
+          "passed": true,
+          "wins": [
+            131,
+            126,
+            115,
+            140
+          ],
+          "firsts": [
+            133,
+            125,
+            127,
+            127
+          ],
+          "maxZ": 1.327,
+          "lastFirst": 69,
+          "avgSteals": 9.887,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0
+        },
+        {
+          "count": 5,
+          "passed": true,
+          "wins": [
+            88,
+            85,
+            95,
+            118,
+            126
+          ],
+          "firsts": [
+            109,
+            96,
+            95,
+            121,
+            91
+          ],
+          "maxZ": 2.607,
+          "lastFirst": 90,
+          "avgSteals": 11.563,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0
+        },
+        {
+          "count": 6,
+          "passed": true,
+          "wins": [
+            81,
+            94,
+            83,
+            85,
+            85,
+            84
+          ],
+          "firsts": [
+            70,
+            77,
+            91,
+            90,
+            95,
+            89
+          ],
+          "maxZ": 1.818,
+          "lastFirst": 79,
+          "avgSteals": 11.682,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0
+        },
+        {
+          "count": 7,
+          "passed": true,
+          "wins": [
+            75,
+            65,
+            75,
+            66,
+            81,
+            80,
+            70
+          ],
+          "firsts": [
+            66,
+            88,
+            74,
+            63,
+            78,
+            72,
+            71
+          ],
+          "maxZ": 1.876,
+          "lastFirst": 72,
+          "avgSteals": 11.699,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0
+        },
+        {
+          "count": 8,
+          "passed": true,
+          "wins": [
+            71,
+            62,
+            64,
+            80,
+            52,
+            65,
+            67,
+            51
+          ],
+          "firsts": [
+            64,
+            77,
+            51,
+            61,
+            56,
+            60,
+            71,
+            72
+          ],
+          "maxZ": 2.138,
+          "lastFirst": 71,
+          "avgSteals": 11.768,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0
+        },
+        {
+          "count": 9,
+          "passed": true,
+          "wins": [
+            53,
+            58,
+            48,
+            63,
+            51,
+            61,
+            53,
+            61,
+            64
+          ],
+          "firsts": [
+            59,
+            50,
+            64,
+            51,
+            64,
+            55,
+            65,
+            45,
+            59
+          ],
+          "maxZ": 1.672,
+          "lastFirst": 70,
+          "avgSteals": 11.768,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0
+        },
+        {
+          "count": 10,
+          "passed": true,
+          "wins": [
+            54,
+            57,
+            38,
+            62,
+            41,
+            61,
+            57,
+            49,
+            55,
+            38
+          ],
+          "firsts": [
+            54,
+            53,
+            56,
+            46,
+            48,
+            52,
+            44,
+            51,
+            60,
+            48
+          ],
+          "maxZ": 1.945,
+          "lastFirst": 68,
+          "avgSteals": 11.779,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0.007
+        },
+        {
+          "count": 11,
+          "passed": true,
+          "wins": [
+            59,
+            46,
+            36,
+            34,
+            51,
+            40,
+            46,
+            43,
+            63,
+            51,
+            43
+          ],
+          "firsts": [
+            49,
+            46,
+            44,
+            50,
+            47,
+            57,
+            44,
+            53,
+            37,
+            46,
+            39
+          ],
+          "maxZ": 2.53,
+          "lastFirst": 70,
+          "avgSteals": 11.744,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0.056
+        },
+        {
+          "count": 12,
+          "passed": true,
+          "wins": [
+            46,
+            36,
+            42,
+            46,
+            41,
+            49,
+            48,
+            43,
+            42,
+            30,
+            52,
+            37
+          ],
+          "firsts": [
+            49,
+            50,
+            43,
+            44,
+            49,
+            40,
+            36,
+            34,
+            40,
+            41,
+            48,
+            38
+          ],
+          "maxZ": 2.025,
+          "lastFirst": 66,
+          "avgSteals": 11.768,
+          "between7and13Pct": 100,
+          "crowdedSamplePct": 0.077
+        }
+      ],
+      "mixedReplays": 11,
+      "classic4Compatible": true,
+      "effects": {
+        "pairs": 128,
+        "count": 6,
+        "earlierFrames": 2.875,
+        "travelGainPct": 5.183,
+        "extraDashFrames": 4,
+        "passed": true
+      }
+    },
+    "party-play": {
+      "suite": "party-play",
+      "checks": [
+        {
+          "name": "320x568/2",
+          "pass": true
+        },
+        {
+          "name": "320x568/3",
+          "pass": true
+        },
+        {
+          "name": "320x568/6",
+          "pass": true
+        },
+        {
+          "name": "320x568/8",
+          "pass": true
+        },
+        {
+          "name": "320x568/12",
+          "pass": true
+        },
+        {
+          "name": "568x320/2",
+          "pass": true
+        },
+        {
+          "name": "568x320/3",
+          "pass": true
+        },
+        {
+          "name": "568x320/6",
+          "pass": true
+        },
+        {
+          "name": "568x320/8",
+          "pass": true
+        },
+        {
+          "name": "568x320/12",
+          "pass": true
+        },
+        {
+          "name": "1366x768/2",
+          "pass": true
+        },
+        {
+          "name": "1366x768/3",
+          "pass": true
+        },
+        {
+          "name": "1366x768/6",
+          "pass": true
+        },
+        {
+          "name": "1366x768/8",
+          "pass": true
+        },
+        {
+          "name": "1366x768/12",
+          "pass": true
+        },
+        {
+          "name": "sample-challenge-slow-motion",
+          "pass": true,
+          "detail": {
+            "late": [
+              804,
+              900
+            ],
+            "early": [
+              769,
+              895
+            ]
+          }
+        },
+        {
+          "name": "link-and-offline-challenge",
+          "pass": true,
+          "detail": {
+            "players": 12,
+            "linkLength": 480
+          }
+        },
+        {
+          "name": "invalid-party-data",
+          "pass": true,
+          "detail": 11
+        },
+        {
+          "name": "reject-audio-only-export",
+          "pass": true
+        }
+      ],
+      "passed": 19,
+      "failed": 0,
+      "pass": true
+    },
+    "daily-sim": {
+      "supported": true,
+      "passed": true,
+      "days": 365,
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "uniqueSeeds": 365,
+      "replayPairs": 365,
+      "thresholds": [
+        0,
+        240,
+        320,
+        400,
+        500
+      ],
+      "stats": {
+        "idle": {
+          "mean": 243.67,
+          "meanHold": 214.08,
+          "wins": 90,
+          "p10": 132,
+          "median": 236,
+          "p90": 373,
+          "medals": {
+            "闻香海鸥": 186,
+            "薯条新星": 103,
+            "抢薯能手": 57,
+            "海滩霸主": 19,
+            "薯条之神": 0
+          }
+        },
+        "fixed": {
+          "mean": 341.82,
+          "meanHold": 305.66,
+          "wins": 110,
+          "p10": 243,
+          "median": 337,
+          "p90": 454,
+          "medals": {
+            "闻香海鸥": 34,
+            "薯条新星": 123,
+            "抢薯能手": 120,
+            "海滩霸主": 71,
+            "薯条之神": 17
+          }
+        },
+        "blind": {
+          "mean": 321.43,
+          "meanHold": 279.35,
+          "wins": 128,
+          "p10": 212,
+          "median": 321,
+          "p90": 434,
+          "medals": {
+            "闻香海鸥": 65,
+            "薯条新星": 113,
+            "抢薯能手": 117,
+            "海滩霸主": 64,
+            "薯条之神": 6
+          }
+        },
+        "fixedLate": {
+          "mean": 371.31,
+          "meanHold": 268.07,
+          "wins": 314,
+          "p10": 278,
+          "median": 376,
+          "p90": 453,
+          "medals": {
+            "闻香海鸥": 18,
+            "薯条新星": 65,
+            "抢薯能手": 139,
+            "海滩霸主": 139,
+            "薯条之神": 4
+          }
+        },
+        "timed": {
+          "mean": 427.06,
+          "meanHold": 320.54,
+          "wins": 324,
+          "p10": 351,
+          "median": 435,
+          "p90": 505,
+          "medals": {
+            "闻香海鸥": 2,
+            "薯条新星": 26,
+            "抢薯能手": 86,
+            "海滩霸主": 209,
+            "薯条之神": 42
+          }
+        }
+      },
+      "paired": {
+        "aboveBlind": 305,
+        "aboveFixed": 283,
+        "aboveFixedLate": 266,
+        "aboveIdle": 350
+      },
+      "checks": {
+        "fixedHelps": true,
+        "timedHelps": true,
+        "earlyDecisionsMatter": true,
+        "pairedAdvantage": true,
+        "contested": true,
+        "medalSpread": true
+      }
+    },
+    "daily-play": {
+      "suite": "daily-play",
+      "checks": [
+        {
+          "name": "320x568",
+          "pass": true,
+          "detail": 304
+        },
+        {
+          "name": "568x320",
+          "pass": true,
+          "detail": 304
+        },
+        {
+          "name": "1366x768",
+          "pass": true,
+          "detail": 304
+        },
+        {
+          "name": "utc+8-year-boundary",
+          "pass": true
+        },
+        {
+          "name": "same-day-retry-and-best",
+          "pass": true,
+          "detail": {
+            "first": 207,
+            "last": 360,
+            "best": 360
+          }
+        },
+        {
+          "name": "challenge-link-and-offline",
+          "pass": true,
+          "detail": {
+            "score": 360,
+            "linkLength": 200
+          }
+        },
+        {
+          "name": "fresh-receiver-and-best-replay",
+          "pass": true,
+          "detail": {
+            "watched": 360,
+            "replayed": 304
+          }
+        },
+        {
+          "name": "forged-matches",
+          "pass": true,
+          "detail": 9
+        },
+        {
+          "name": "no-storage",
+          "pass": true,
+          "detail": 207
+        }
+      ],
+      "passed": 9,
+      "failed": 0,
+      "pass": true
+    },
+    "social": {
+      "suite": "social",
+      "checks": [
+        {
+          "name": "daily-invitation-and-live-duel",
+          "pass": true,
+          "detail": {
+            "score": 364,
+            "delta": -4
+          }
+        },
+        {
+          "name": "cancel-and-fallback",
+          "pass": true
+        },
+        {
+          "name": "daily-preserves-party-roster",
+          "pass": true
+        },
+        {
+          "name": "谁拿外卖",
+          "pass": true
+        },
+        {
+          "name": "谁唱歌",
+          "pass": true
+        },
+        {
+          "name": "谁拍照",
+          "pass": true
+        },
+        {
+          "name": "谁发红包",
+          "pass": true
+        }
+      ],
+      "passed": 7,
+      "failed": 0,
+      "pass": true
+    },
+    "media": {
+      "suite": "media",
+      "ok": true,
+      "seed": 2704,
+      "png": {
+        "width": 900,
+        "height": 1040,
+        "bytes": 221768,
+        "winnerIndex": 1,
+        "rows": 4,
+        "heldSeconds": 14
+      },
+      "cancelled": true,
+      "video": {
+        "format": "mp4",
+        "mime": "video/mp4;codecs=avc1.42001f,mp4a.40.2",
+        "bytes": 8448220,
+        "width": 720,
+        "height": 1280,
+        "seconds": 20.014,
+        "decodedFrames": 502,
+        "audioChannels": 2,
+        "audioPeak": 0.1488,
+        "audioSeconds": 19.968,
+        "introPeak": 0,
+        "finishPeak": 0.1488,
+        "reportMeanError": 3.15,
+        "winnerMeanError": 3.65
+      }
+    },
+    "party-media": {
+      "suite": "party-media",
+      "ok": true,
+      "seed": 2704,
+      "party": {
+        "title": "周五奶茶局",
+        "theme": 1,
+        "styles": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lastTick": 881,
+        "winner": 11
+      },
+      "png": {
+        "width": 900,
+        "height": 1040,
+        "bytes": 299221,
+        "winnerIndex": 11,
+        "rows": 12,
+        "heldSeconds": 14.2
+      },
+      "cancelled": true,
+      "video": {
+        "format": "mp4",
+        "mime": "video/mp4;codecs=avc1.42001f,mp4a.40.2",
+        "bytes": 9376449,
+        "width": 720,
+        "height": 1280,
+        "seconds": 20.014,
+        "decodedFrames": 549,
+        "audioChannels": 2,
+        "audioPeak": 0.1497,
+        "audioSeconds": 19.946,
+        "introPeak": 0,
+        "finishPeak": 0.1488,
+        "reportMeanError": 3.42,
+        "winnerMeanError": 4.65,
+        "scoresMeanError": [
+          2.59,
+          2.07
+        ]
+      }
+    },
+    "daily-media": {
+      "suite": "daily-media",
+      "ok": true,
+      "seed": 2674131842,
+      "daily": {
+        "day": "2026-12-12",
+        "tick": 900,
+        "lastTick": 881,
+        "winner": "我不饿",
+        "hold": 212,
+        "steals": 3,
+        "score": 332,
+        "bonus": 120,
+        "medal": "抢薯能手"
+      },
+      "png": {
+        "width": 900,
+        "height": 1040,
+        "bytes": 274003,
+        "winnerIndex": 0
+      },
+      "cancelled": true,
+      "video": {
+        "format": "mp4",
+        "mime": "video/mp4;codecs=avc1.42001f,mp4a.40.2",
+        "bytes": 9100309,
+        "width": 720,
+        "height": 1280,
+        "seconds": 20.012,
+        "decodedFrames": 530,
+        "audioChannels": 2,
+        "audioPeak": 0.1874,
+        "audioSeconds": 19.946,
+        "introPeak": 0,
+        "finishPeak": 0.1488,
+        "reportMeanError": 3.76,
+        "winnerMeanError": 3.65,
+        "scoreMeanError": 2.86,
+        "medalMeanError": 7.51,
+        "bonusMeanError": 2.92
+      }
+    }
+  }
+}

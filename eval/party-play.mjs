@@ -14,6 +14,8 @@ const result = { suite:'party-play', checks:[] }
 const browser = await launchBrowser()
 const page = await browser.newPage({ hasTouch:true, reducedMotion:'reduce', viewport:{width:320,height:568} })
 page.setDefaultTimeout(10000)
+// Full navigations also wait for large, self-contained replay documents.
+page.setDefaultNavigationTimeout(30000)
 const errors = []
 page.on('pageerror', e => errors.push(e.message))
 await page.route(/^https?:/, r => r.request().url() === hosted
@@ -189,7 +191,7 @@ async function roundtrip() {
 }
 async function malformed() {
   const match = {v:2,n:['甲','乙'],p:[0,3],s:99,t:'测试',g:1,a:[]}
-  const cases = [{v:3},{n:['甲'],p:[0]},{p:[4,0]},{p:[1]},{s:0},{g:4},{a:[[0,2]]},
+  const cases = [{v:3},{n:['甲'],p:[0]},{p:[4,0]},{p:[1]},{s:0},{g:8},{a:[[0,2]]},
     {a:[[0,0],[89,1]]},{ref:[[900,0]]},{t:'12345678901'},{n:Array(13).fill('甲'),p:Array(13).fill(1)}]
   for (const fields of cases) {
     const encoded = Buffer.from(JSON.stringify({...match,...fields})).toString('base64url')

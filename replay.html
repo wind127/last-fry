@@ -183,23 +183,92 @@ nav{top:max(12px,env(safe-area-inset-top));gap:9px}.round{border-width:2.5px;wid
   #result .close{left:calc(min(41vw,72dvh) - 26px);width:29px}
   #rules p{line-height:1.3;margin:5px 0}
 }
+/* Daily challenge */
+#daily,#points{position:absolute;top:max(16px,env(safe-area-inset-top),3.5%);left:clamp(12px,3.4vw,56px);z-index:2;display:flex;align-items:center;justify-content:center;gap:7px;border:3px solid var(--ink);border-radius:40px;background:var(--sun);box-shadow:inset 0 4px #fff7,0 3px var(--ink);height:clamp(38px,4.2vw,49px);padding:0 15px;font-size:17px;white-space:nowrap}
+#daily svg{width:1.5em;height:1.5em}
+#points{min-width:96px;font:1000 22px/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
+#points span{font:900 14px/1 var(--font,sans-serif)}
+#points.carry{background:var(--red);color:white}
+#dailyIntro{padding:0;width:min(436px,93vw);text-align:center}
+.arena{padding:19px 20px 0;background:linear-gradient(180deg,#72d9ff,#c4f8ff 74%,#3ed2e5 74%,#3ed2e5 86%,#fff4cc 86%);border-bottom:3px solid var(--ink)}
+.arena h2{margin:0 auto;font-weight:1000;font-size:clamp(26px,6vw,34px);letter-spacing:.09em;color:#fff;paint-order:stroke fill;-webkit-text-stroke:6px var(--ink);text-shadow:0 5px var(--ink)}
+.arena time{display:inline-block;font:bold 14px/1.5 Arial,sans-serif;letter-spacing:.12em;margin:9px 0 0}
+#dailyBird{display:block;width:min(188px,36vw,28dvh);height:auto;margin:-5px auto 2px}
+.brief{padding:17px 21px 20px}
+.brief strong{font-size:19px}
+.brief p{font-size:15px;margin:8px auto 13px;line-height:1.55;text-wrap:pretty}
+.brief small{display:block;font-size:12px;line-height:1.45;margin:14px 0 0;color:#365979}
+.standing{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 5px;background:#ffefab;border:2px dashed #cc8f34;border-radius:15px}
+.standing .textlink{font-size:13px;padding:0 3px}
+#enterDaily{margin-top:14px;font-size:20px}
+#dailyBoost{position:relative;margin:0 auto;font-size:clamp(19px,3.4vh,28px);border-radius:44px;min-width:min(92vw,310px);padding:.52em 1em}
+#dailyBoost svg{width:1.1em;height:1.1em;fill:#ffde46}
+#dailyBoost:disabled{background:linear-gradient(90deg,#ee6b5d var(--charged),#496883 var(--charged));text-shadow:0 2px #122f50}
+#dailyBoost span{min-width:6em}
+#dailyBoost i{width:8px;height:20px;border:2px solid var(--ink);border-radius:4px;transform:skew(-12deg);background:#ffdd49;margin-left:-5px}
+#dailyBoost i.spent{background:#fff5}
+#duels.dailyActions{grid-template-columns:1.25fr 1fr 1fr}
+#game.dailyGame #instruction{font-variant-numeric:tabular-nums}
+@media(min-width:701px) and (max-width:1080px){
+  #titleArea{width:min(calc(100% - 298px),79vh)}
+  #daily{font-size:15px;padding:0 10px;left:2vw}
+}
+@media(max-width:700px),(orientation:landscape) and (max-height:540px){
+  #daily,#points{top:max(12px,env(safe-area-inset-top));left:12px;height:36px;font-size:14px;border-width:2.5px;gap:4px;padding:0 10px}
+  #points{min-width:72px;font-size:18px}
+  #game.dailyGame #live{font-size:16px}
+}
+@media(max-height:670px){
+  .arena{padding-top:12px}
+  .arena h2{font-size:24px}
+  #dailyBird{width:117px}
+  .brief{padding:13px 16px 18px}
+  .brief strong{font-size:17px}
+  .brief p{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  #daily,#points{top:10px;height:34px;left:max(13px,env(safe-area-inset-left));font-size:14px}
+  #dailyIntro[open]{display:grid;grid-template-columns:36% 64%;align-items:stretch;width:min(620px,94vw);max-height:96dvh}
+  .arena{padding:6px;display:flex;flex-direction:column;justify-content:center;border-bottom:none;border-right:3px solid var(--ink)}
+  #dailyBird{width:min(92%,44dvh)}
+  .brief{padding:14px 18px}
+  .brief p{margin:5px 0 9px}
+  .brief small{margin-top:9px}
+  #enterDaily{padding:.34em;margin-top:9px;font-size:17px}
+  #dailyIntro .close{left:7px;top:6px;width:29px}
+  #game.dailyGame #live{font-size:14px}
+  #dailyBoost{font-size:16px;padding:.32em 1em;min-width:210px}
+}
 </style></head>
 <body>
 <main id="game">
 <canvas id="beach" aria-hidden="true"></canvas><canvas id="field" aria-label="海滩上四只海鸥争抢一根薯条"></canvas>
 <nav><button class="round" id="sound" aria-label="打开音效"></button><button class="round" id="help" aria-label="玩法说明"><svg viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 8 4c-2 1-3 2-3 3.5"/><circle fill="currentColor" stroke="none" cx="12" cy="20" r="1.6"/></svg></button></nav>
 <header id="titleArea"><canvas id="logo" width="1600" height="320" role="img" aria-label="最后一根薯条"></canvas><p id="hint">点名字换成群友，15 秒后谁叼着薯条谁赢！</p></header>
+<button id="daily"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#fff9cf" d="M7 6H2Q2 16 10 15M21 6H26Q26 16 18 15"/><path fill="#fff" d="M7 3H21Q21 17 14 17T7 3Z"/><path d="M14 17V22M8 25H20M10 22H18"/><path fill="#ff6758" stroke="none" d="M14 5L15.6 8L19 9L16.4 11L17 14L14 12L11 14L11.6 11L9 9L12.4 8Z"/></svg>每日擂台</button>
+<div id="points" hidden><b id="score">0</b><span>分</span></div>
 <div id="labels"></div>
 <div id="startZone"><button class="btn" id="setup"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="4"/><path d="M1 20v-2q0-5 7-5t7 5v2M16 3q7 4 0 8M18 14q5 0 5 6"/></svg><span id="setupText">4 人 · 换玩法</span></button><button class="btn" id="takeOn" hidden>同局挑战</button><button class="btn go" id="start"><svg viewBox="0 0 24 24"><path d="m5 3 16 9L5 21z"/></svg><span id="playText">开抢！</span></button><button class="textlink" id="fresh" hidden>自己组一局</button></div>
 <div id="hud" hidden><span id="clock"></span><p id="live" aria-live="polite"></p></div>
-<section id="boostbar" hidden><p id="instruction"></p><div id="keys"></div><button class="btn" id="replayQuit" hidden>直接看结果</button></section>
+<section id="boostbar" hidden><p id="instruction"></p><div id="keys"></div>
+<button class="btn go" id="dailyBoost" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 3 14h7L8 22l13-13h-8z"/></svg><span id="boostLabel">红帽冲刺</span><i></i><i></i><i></i></button>
+<button class="btn" id="replayQuit" hidden>直接看结果</button></section>
 </main>
+<dialog id="dailyIntro" aria-labelledby="dailyTitle">
+  <div class="arena"><h2 id="dailyTitle">每日擂台</h2><time id="dailyDate"></time><canvas id="dailyBird" width="368" height="240" aria-hidden="true"></canvas></div>
+  <div class="brief"><strong>你是红帽「我不饿」</strong>
+    <p>15 秒里有 <b>3 次冲刺</b>。叼住薯条每秒得 60 分，结束时还叼着再加 <b>120 分</b>！</p>
+    <div class="standing"><span id="dailyBest"></span><button class="textlink" id="bestReplay" hidden>看最佳回放</button></div>
+    <button class="btn go" id="enterDaily">上擂台！</button>
+    <small>点击冲刺或按空格。北京时间零点换局。<br>每天大家开局相同，记录只留在本机。</small>
+  </div>
+</dialog>
 <dialog id="party" aria-labelledby="lobbyTitle">
   <form id="lobby">
     <h2 id="lobbyTitle">组个局</h2>
     <div id="themes" aria-label="聚会玩法"></div>
     <p id="promise"></p>
-    <input id="custom" aria-label="自定义局名" placeholder="给这局起个名字，选填，最多 10 字" autocomplete="off">
+    <input id="custom" aria-label="自定义局名" placeholder="自定义局名，最多 10 字" autocomplete="off">
     <label class="pickCount">参赛名单<select id="count" aria-label="参赛人数"></select></label>
     <div id="entries"></div>
     <p>点角色右侧可换专长。全能最均衡，追击擅长追，逃跑擅长守，冲刺跑得久一点。</p>
@@ -211,6 +280,7 @@ nav{top:max(12px,env(safe-area-inset-top));gap:9px}.round{border-width:2.5px;wid
   <h2 id="rulesTitle">怎么玩？</h2>
   <p>点「换玩法」选 2 到 12 位选手、改局名和专长。点海鸥头顶的名字也能换人。</p>
   <p>全场共享 <b>3 次冲刺</b>，每次间隔 <b>1.5 秒</b>。点底部名字或按键盘 1 至 9、0、-、=，帮那只海鸥抢薯条，或者叼着薯条逃跑。</p>
+  <p>每日擂台只操作红帽。点冲刺或按空格，持有每秒得 60 分，终场叼住再加 120 分。分享后朋友能挑战同一天的分数。</p>
   <p>15 秒一到，薯条在谁嘴里谁就赢。聚会局由赢家完成约定，参与前先说好。</p>
   <p>点「同局挑战」重用种子和名单，改变冲刺时机，让冠军易主就算成功。分享的回放含局名、昵称、专长和操作记录。</p>
   <button class="btn go" id="gotit">知道了</button>
@@ -221,7 +291,7 @@ nav{top:max(12px,env(safe-area-inset-top));gap:9px}.round{border-width:2.5px;wid
     <div class="actions"><button class="btn" id="save">保存战报图</button><button class="btn go" id="again">再抢一局</button></div>
     <button class="btn" id="link" hidden>复制挑战链接<span>含昵称和回放</span></button>
     <input id="manual" hidden readonly aria-label="手动复制回放链接">
-    <div class="extras"><button class="textlink" id="movie" hidden>存视频</button><button class="textlink" id="share">存回放网页</button><button class="textlink" id="change">换人</button></div>
+    <div class="extras"><button class="textlink" id="send" hidden>分享</button><button class="textlink" id="movie" hidden>存视频</button><button class="textlink" id="share">存回放网页</button><button class="textlink" id="change">换人</button></div>
     <p hidden id="notice" aria-live="polite"></p>
   </div>
 </dialog>
@@ -704,7 +774,7 @@ function paintReport(canvas,sim,names,lastTick,previousOwner) {
     a='一根薯条，15 秒里易手 '+total+' 次。';
     b='另外三位，闻闻味儿也算吃过了！';
   }
-  text(a,450,426,40,775); text(b,450,480,40,775);
+  text(a,450,426,40,775); text('「'+awardTitle(sim,lastTick)+'」'+b,450,480,37,795);
 
   // Lead with the winner, then show the other three by holding time.
   const order=[champ,...[0,1,2,3].filter(i=>i!==champ).sort((i,j)=>birds[j].hold-birds[i].hold)];
@@ -1000,6 +1070,24 @@ function partyEmblem(c,theme){
     box(c,-38,-9,73,47,9,coral,4);
     box(c,14,5,27,17,6,gold,4);oval(c,23,13.5,3,3,INK);
     smile(-11,13);
+  }else if(theme===4){
+    p('M-20 -10 V-19 C-20 -43 20 -43 20 -19 V-10',null,6);
+    p('M-31 -15 L-36 34 Q0 42 36 34 L31 -15Z',gold);
+    p('M-30 -8 H30 L31 3 H-31Z',coral,0);smile(0,14)
+  }else if(theme===5){
+    at(c,-3,1,1,.57,()=>{
+      p('M-11 -8 L-7 39 Q0 44 7 39 L11 -8Z',coral);
+      oval(c,0,-15,25,25,'#c2f4ff',4);smile(0,-17);
+    });
+    p('M-38 -8 V-30 L-24 -35 V-27 L-33 -23 V-8Z',gold,2);
+    oval(c,-39,-6,6,5,gold,2)
+  }else if(theme===6){
+    box(c,-39,-23,78,56,10,coral,4);
+    box(c,-16,-36,32,15,5,gold,4);
+    oval(c,0,6,23,23,milk,4);smile(0,4);oval(c,28,-12,5,5,gold,2)
+  }else if(theme===7){
+    box(c,-30,-38,60,76,7,coral,4);
+    p('M-29 -21 Q0 9 29 -21',null,4);oval(c,0,-5,12,12,gold,3);smile(0,19)
   }else{
     for(const [x,y,a] of [[-24,-16,-.25],[19,-21,.21],[-4,-26,-.1],[4,-14,.18]])
       at(c,x,y,1,a,()=>box(c,-6,-16,13,40,2,gold,3.5));
@@ -1030,8 +1118,8 @@ function paintPartyReport(canvas,sim,names,lastTick,previousOwner,settings={}){
   const {theme=0,styles=[],title=''}=settings;
   const count=birds.length,win=birds[owner],total=birds.reduce((n,b)=>n+b.steals,0);
   const extra=count<4?86:count===4?42:0, gold='#ffda43', paper='#fffef4';
-  const subject=title||['最后一根薯条','谁请奶茶','谁洗碗','谁买单'][theme];
-  const result=['本局赢家','奶茶我请','我来洗碗','这顿我买单'][theme];
+  const subject=title||themes[theme];
+  const result=['本局赢家','奶茶我请','我来洗碗','这顿我买单','我拿外卖','我先开嗓','我来拍照','我发红包'][theme];
   const styleNames=['全能','追击','逃跑','冲刺'],styleFill=['#dceaff','#ffd6ca','#bef6df','#ffe799'];
   c.save();c.setTransform(1,0,0,1,0,0);
   c.lineJoin=c.lineCap='round';c.textBaseline='middle';
@@ -1093,7 +1181,7 @@ function paintPartyReport(canvas,sim,names,lastTick,previousOwner,settings={}){
     :'叼了 '+(win.hold/60).toFixed(1)+' 秒，终于敢嚼了！';
   const punch=late?'「'+names[previousOwner]+'」的番茄酱白拆了。':'跑了这么久，怎么才一根？';
   text(line,450,364+extra,39,781);
-  text([punch,'大家报一下甜度和冰量！','赢了一根薯条，附赠一池子碗。','薯条归我，账单也归我。'][theme],450,414+extra,39,784);
+  text([punch,'大家报一下甜度和冰量！','赢了一根薯条，附赠一池子碗。','薯条归我，账单也归我。','外卖到楼下啦，记得带门禁卡！','话筒递过来，先唱副歌！','三、二、一，都看镜头！','薯条到手，红包出手！'][theme],450,414+extra,39,784);
 
   // The first seat is the winner. Remaining players are ordered by possession.
   const order=[owner,...birds.map((_,i)=>i).filter(i=>i!==owner).sort((a,b)=>birds[b].hold-birds[a].hold)];
@@ -1137,10 +1225,161 @@ function paintPartyReport(canvas,sim,names,lastTick,previousOwner,settings={}){
     box(c,448,top+header,4,949-top-header,2,'#c6dfe2');
     box(c,449,top+13,2,header-26,1,'#5c839f');
   }
-  const footer=subject==='最后一根薯条'?count+' 只海鸥 · 共 '+total+' 次抢断':'最后一根薯条';
-  text(footer,450,998,32,416);
+  text('最后一根薯条 · '+awardTitle(sim,lastTick),450,998,32,436);
   for(const side of [-1,1])for(let i=0;i<6;i++)
     box(c,445+side*(233+i*11),i%2?998:987,11,11,1,INK);
+  c.restore();
+}
+
+function dailyDay(ms = Date.now()) {
+  return new Date(ms + 8 * 3600000).toISOString().slice(0, 10);
+}
+function dailySeed(day) {
+  if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day) || day.startsWith('0000')) return 0;
+  const date = new Date(day + 'T00:00:00Z');
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== day) return 0;
+  // Reversible 32-bit mixing keeps distinct nonzero YYYYMMDD values distinct.
+  let x = Number(day.replaceAll('-', ''));
+  x = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+  x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+  return (x ^ (x >>> 16)) >>> 0;
+}
+function dailyScore(sim) {
+  return sim.birds[0].hold + (sim.owner === 0 ? 120 : 0);
+}
+function dailyMedal(score) {
+  if (score >= 500) return '薯条之神';
+  if (score >= 400) return '海滩霸主';
+  if (score >= 320) return '抢薯能手';
+  if (score >= 240) return '薯条新星';
+  return '闻香海鸥';
+}
+
+function awardTitle(sim,lastTick){
+  const winner=sim.birds[sim.owner],ticks=sim.tick||900,left=ticks-lastTick;
+  if(!winner.steals)return '从头吃到尾';
+  if(left<=6)return '压哨神嘴';
+  if(left<=30)return '半秒绝杀';
+  if(winner.hold*2>=ticks)return '半场都归我';
+  if(winner.steals===1)return '一抢定胜负';
+  if(winner.steals>=3 && sim.birds.every(b=>b.steals<=winner.steals))return '抢断大王';
+  if(sim.birds.every(b=>b.hold<=winner.hold))return '护薯大王';
+  if(winner.hold<=120)return '浅尝一口';
+  return left>=120?'稳稳叼住':'笑到最后';
+}
+
+function paintDailyReport(canvas,sim,names,match,best,rival){
+  if(canvas.width!==900)canvas.width=900;
+  if(canvas.height!==1040)canvas.height=1040;
+  const c=canvas.getContext('2d'),me=sim.birds[0],won=sim.owner===0;
+  const score=dailyScore(sim), bonus=score-me.hold, duel=Number.isFinite(rival);
+  const gold='#ffda43',paper='#fffef2',red='#ff5b51',sand='#ffe8a1';
+  c.save();c.setTransform(1,0,0,1,0,0);
+  c.lineJoin=c.lineCap='round';c.textAlign='center';c.textBaseline='middle';
+  function label(str,x,y,size,max,fill=INK,border=0,edge=INK,font=FONT){
+    c.font='900 '+size+'px '+font;
+    if(border){c.strokeStyle=edge;c.lineWidth=border;c.strokeText(str,x,y,max)}
+    c.fillStyle=fill;c.fillText(str,x,y,max);
+  }
+  function checks(x,y,n,k,color){
+    for(let i=0;i<n;i++)box(c,x+(i-n/2)*k,y+(i%2-1)*k,k,k,1,color);
+  }
+
+  // Sunburst, sea and foam. The top-right corner stays clear for the dialog controls.
+  const sky=c.createLinearGradient(0,0,0,374);
+  sky.addColorStop(0,'#4ac6ff');sky.addColorStop(1,'#b9f8ff');
+  box(c,0,0,900,1040,0,sand);box(c,0,0,900,380,0,sky);
+  at(c,214,315,1,0,()=>{
+    for(let i=0;i<18;i++)at(c,0,0,1,i*TAU/18,()=>{
+      shape(c,'M-15 -148 L-29 -217 L16 -217 L9 -148Z','#fffacd88');
+    });
+    oval(c,0,0,164,164,'#ffea73',9,'#fffbd8');
+  });
+  shape(c,'M0 258 Q47 207 91 258 Q139 244 149 282 H0Z M713 220 Q727 195 762 199 Q801 144 855 190 Q885 174 900 192 V220Z',paper);
+  box(c,0,372,900,85,0,'#23bee8');
+  shape(c,'M0 419 Q48 400 96 419 T192 419 T288 419 T384 419 T480 419 T576 419 T672 419 T768 419 T864 419 T960 419 V460 H0Z','#69e4ed');
+  shape(c,'M15 391 H69 M87 391 H98 M260 426 H332 M832 400 H875 M860 421 H900',null,7,'#cdf9ff');
+  shape(c,'M0 454 Q64 431 128 454 T256 454 T384 454 T512 454 T640 454 T768 454 T896 454 L912 450 V482 H-12Z',sand,16,paper);
+  box(c,0,464,900,32,0,sand);
+  for(const [x,y] of [[25,484],[826,475],[49,874],[775,973],[139,1008],[856,884]]){
+    oval(c,x,y,10,5,'#efba63');oval(c,x+18,y-8,5,3,'#efba63');
+  }
+
+  // A fries mascot and a tear-off date tag.
+  at(c,82,70,1.16,-.17,()=>{
+    oval(c,0,0,46,46,paper,5,paper);
+    partyEmblem(c,0);
+  });
+  label('每日擂台',308,80,76,306,INK,20);
+  label('每日擂台',308,71,76,306,gold,15);
+  at(c,613,75,1,-.04,()=>{
+    box(c,-117,-32,234,73,16,INK);
+    box(c,-117,-37,234,73,16,paper,5);
+    box(c,-115,-35,230,19,[13,13,0,0],red);
+    for(const x of [-68,68])box(c,x-6,-47,12,23,5,paper,4);
+    label(match.d,0,9,37,206);
+  });
+
+  oval(c,207,447,142,16,'#139eb8');
+  at(c,200,320,2.8,-.055,()=>drawGull(c,0,1.15,true,won));
+  if(!won)at(c,397,276,1,.39,()=>{
+    for(let i=0;i<8;i++)at(c,0,0,1,i*TAU/8,()=>box(c,-3,-50,6,12,3,'#fe9c23'));
+    box(c,-12,-32,24,65,4,'#ffa313',4);
+    box(c,-9,-30,14,60,3,gold);box(c,-7,-28,5,49,3,'#fff9ae');
+  });
+  for(const [x,y,k] of [[62,182,16],[361,185,12],[36,387,10],[390,375,14],[849,337,11]]){
+    sparkle(c,x,y,k,gold,3.6);
+  }
+  for(const [x,y,r,col] of [[111,163,.5,red],[24,232,-.4,'#ab80ff'],[363,229,.25,'#1aca94'],[81,422,.65,'#fff'],[826,177,-.6,red]]){
+    at(c,x,y,1,r,()=>box(c,-5,-12,10,24,2,col,2.8));
+  }
+
+  label('红帽得分',631,160,42,224,INK,7,paper);
+  checks(489,158,4,12,INK);checks(773,158,4,12,INK);
+  const digits=String(score),numFont='"Arial Black",Arial,sans-serif';
+  c.font='900 161px '+numFont;
+  const width=Math.min(314,c.measureText(digits).width),x=595;
+  for(const dy of [10,0]){
+    label(digits,x,275+dy,161,314,dy?INK:paper,17,INK,numFont);
+    label('分',x+width/2+47,304+dy,59,62,dy?INK:gold,11);
+  }
+  at(c,633,402,1,-.035,()=>{
+    for(const side of [-1,1]){
+      c.save();c.scale(side,1);
+      shape(c,'M116 -24 L205 -24 L183 9 L205 41 L130 41 L116 24Z','#ea493e',5);
+      shape(c,'M130 41 L153 29 L130 20Z',INK,3);
+      c.restore();
+    }
+    box(c,-154,-37,308,75,16,INK);
+    box(c,-154,-43,308,75,16,gold,5);
+    for(const side of [-1,1])sparkle(c,side*123,-6,11,paper,2.9);
+    label(dailyMedal(score),0,-5,51,211);
+  });
+
+  // The score is exact. Seconds are rounded for display only.
+  box(c,41,508,818,341,32,INK);
+  box(c,41,500,818,341,32,paper,7);
+  box(c,41,500,818,94,[30,30,0,0],INK);
+  label('终场赢家',220,545,43,200,paper);
+  at(c,393,545,.81,0,()=>drawGull(c,sim.owner,1.1,false,true));
+  label(names[sim.owner],619,545,46,303,gold);
+  for(const x of [311,588])box(c,x-2,624,4,100,2,'#c6dfe2');
+  const held=me.hold>0 && me.hold<3?'不到 0.1 秒':'叼了 '+(me.hold/60).toFixed(1)+' 秒';
+  const columns=[[held,me.hold+' 分'],['终场奖励','+'+bonus+' 分'],['本机最高',best===null?'未挑战':best+' 分']];
+  columns.forEach(([title,value],i)=>{
+    const x=174+i*276;
+    label(title,x,640,37,230,'#31617a');
+    label(value,x,700,51,228,i===1&&won?'#b23423':INK);
+  });
+  box(c,45,751,810,86,[0,0,28,28],'#fff29f');
+  c.save();c.setLineDash([14,12]);shape(c,'M59 750 H841',null,4,'#c18028');c.restore();
+  const diff=score-rival;
+  const result=diff===0?'平分！':diff>0?'我领先 '+diff+' 分':'我落后 '+(-diff)+' 分';
+  label(duel?'擂主 '+rival+' 分   ·   '+result:'15 秒   ·   红帽抢断 '+me.steals+' 次',450,795,41,756);
+  const invite=duel?(diff===0?'打成平手，再来一局？':diff>0?'轮到你啦，能反超吗？':'再比一局，这次我来追！'):'换你来抢，能拿几分？';
+  label(invite,450,916,51,735,INK,10,paper);
+  label('最后一根薯条',450,997,36,326);
+  checks(242,994,6,13,INK);checks(658,994,6,13,INK);
   c.restore();
 }
 
@@ -1150,19 +1389,79 @@ const BOOST_GAP=90; // ticks between new inputs. Replays always consume their or
 let names=defaults.slice(),match,mode='start',shared=null,sim=makeSim(1),lastTick=0,previousOwner=-1;
 const ctx=$('field').getContext('2d'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let w,h,scale,playW,playH,playY,now=0,stamp=0,debt=0,lastFrame=-1,soundOn=false,ac,editIndex=0;
-const setText=(id,t)=>$(id).textContent=t;
+const setText=(id,t)=>{const el=$(id);if(el.textContent!==String(t))el.textContent=t};
 const hide=(id,flag=true)=>$(id).hidden=flag;
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 const tags=[],keys=[];
 const isBusy=()=>document.querySelector('dialog[open]');
 const clean=(s,max=6)=>Array.from(String(s).replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim()).slice(0,max).join('');
 const partyNames=[...defaults,'减肥明天','先拍个照','蘸点番茄','吃饱了','留给我','一口就好','隔壁桌','少来点'];
-const themes=['经典局','谁请奶茶','谁洗碗','谁买单'];
-const promises=['哨响时叼着薯条的海鸥获胜。','赢的人请大家喝奶茶，口味自选！','赢的人洗碗，其他人负责鼓掌！','赢的人买单，其他人负责说谢谢！'];
+const themes=['经典局','谁请奶茶','谁洗碗','谁买单','谁拿外卖','谁唱歌','谁拍照','谁发红包'];
+const promises=['哨响时叼着薯条的海鸥获胜。','赢的人请大家喝奶茶，口味自选！','赢的人洗碗，其他人负责鼓掌！','赢的人买单，其他人负责说谢谢！','外卖到了，赢的人下楼拿！','赢的人唱一首，大家负责打拍子！','赢的人当摄影师，记得拍大合照！','赢的人发个红包，金额提前说好！'];
 const skills=['全能','追击','逃跑','冲刺'];
 const shortcuts='1234567890-=';
 let settings={title:'',theme:0,styles:[0,0,0,0]};
 let duel=null,slow=null,chosen=0;
+let returnParty=null,rival=null,ghost=null,bestClip=null;
+const isDaily=m=>m?.v===3;
+const dailyKey='last-fry.daily.v1';
+const localRuns=new Map();
+function dailyClip(day,a=[]){return {v:3,d:day,s:dailySeed(day),n:defaults.slice(),a}}
+function validDailyActions(a){
+  return Array.isArray(a)&&a.length<=3&&a.every((item,i)=>
+    Array.isArray(item)&&item.length===2&&item[1]===0&&Number.isInteger(item[0])&&
+    item[0]>=0&&item[0]<900&&(!i||item[0]-a[i-1][0]>=BOOST_GAP))
+}
+// Persist inputs, never a trusted score. Re-simulate before offering a best replay.
+function records(){
+  try{
+    const value=localStorage.getItem(dailyKey);
+    if(value&&value.length<=4096){
+      const saved=JSON.parse(value);
+      if(Array.isArray(saved))return saved.filter(row=>dailySeed(row?.d)&&validDailyActions(row.a)).slice(0,14)
+    }
+  }catch{}
+  return []
+}
+function personalBest(day){
+  let best=null;
+  for(const row of [localRuns.get(day),records().find(row=>row.d===day)]){
+    if(!row)continue;
+    const clip=dailyClip(day,row.a),score=outcome(clip).score;
+    if(!best||score>best.score)best={clip,score}
+  }
+  return best
+}
+function storeBest(clip,score){
+  const record=personalBest(clip.d);
+  if(record&&record.score>=score)return record.score;
+  const row={d:clip.d,a:clip.a.map(pair=>pair.slice())};
+  localRuns.set(row.d,row);
+  try{
+    const rest=records().filter(x=>x.d!==row.d).map(({d,a})=>({d,a}));
+    localStorage.setItem(dailyKey,JSON.stringify([row,...rest.slice(0,13)]))
+  }catch{}
+  return score
+}
+function showDaily(){
+  if(mode!=='start'||isBusy()||shared)return;
+  const dailyIntroDay=dailyDay();
+  const high=personalBest(dailyIntroDay);
+  bestClip=high?.clip;
+  setText('dailyDate',dailyIntroDay.replaceAll('-',' / '));
+  setText('dailyBest',high?'最佳 '+high.score+' 分 · '+dailyMedal(high.score):'今日首战，抢个好彩头！');
+  setText('enterDaily',high?'刷新纪录':'上擂台！');
+  hide('bestReplay',!high);
+  const c=$('dailyBird').getContext('2d');
+  c.clearRect(0,0,368,240);c.lineJoin=c.lineCap='round';
+  oval(c,173,215,112,14,'#11608055');
+  at(c,158,124,1.94,0,()=>drawPlayer(c,0,1,false,true,0));
+  sparkle(c,324,71,17,'#ffce35',4);sparkle(c,47,91,14,'#fff',3);
+  $('dailyIntro').showModal();$('dailyIntro').scrollTop=0
+}
+$('daily').onclick=showDaily;
+$('enterDaily').onclick=()=>{$('dailyIntro').close();start(dailyClip(dailyDay()),'retry')};
+$('bestReplay').onclick=()=>{if(bestClip){$('dailyIntro').close();start(bestClip)}};
 const titleOf=s=>s.title||themes[s.theme];
 const configOf=m=>({title:m.t||'',theme:m.g||0,styles:m.p||m.n.map(()=>0)});
 const isClassic=()=>!settings.theme&&!settings.title&&names.length===4&&settings.styles.every(x=>!x);
@@ -1175,7 +1474,7 @@ function outcome(clip){
     test.step(clip.a.find(([f])=>test.tick===f)?.[1]??-1);
     if(owner!==test.owner)transfer=test.tick;
   }
-  return {winner:test.owner,transfer}
+  return {winner:test.owner,transfer,score:dailyScore(test)}
 }
 function option(select,value,label){
   const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)
@@ -1242,26 +1541,40 @@ function resetPlayers(){
   }
 }
 function home(){
-  mode='start';sim=newSim(1);duel=null;slow=null;
+  if(returnParty&&!shared){names=returnParty.names;settings=returnParty.settings;returnParty=null}
+  mode='start';sim=newSim(1);duel=null;slow=null;rival=null;ghost=null;
+  $('game').classList.remove('focus','dailyGame');
+  hide('daily',!!shared);hide('points');hide('dailyBoost');
   for(const id of ['titleArea','labels','startZone'])hide(id,false);
   hide('hud');hide('boostbar');hide('fresh',!shared);hide('takeOn',!shared);hide('setup',!!shared);
-  const intro=shared?'看这局，或用同样的开局改写结局！':isClassic()?'点名字换成群友，15 秒后谁叼着薯条谁赢！':
-    settings.title?settings.title+' · '+['抢到薯条就赢','赢家请奶茶','赢家洗碗','赢家买单'][settings.theme]:
+  const intro=isDaily(shared)?shared.d.slice(5).replace('-','月')+'日 · 红帽冲刺，能超 '+outcome(shared).score+' 分吗？':
+    shared?'看这局，或用同样的开局改写结局！':isClassic()?'点名字换成群友，15 秒后谁叼着薯条谁赢！':
+    settings.title?settings.title+' · '+['抢到薯条就赢','赢家请奶茶','赢家洗碗','赢家买单','赢家拿外卖','赢家唱歌','赢家拍照','赢家发红包'][settings.theme]:
     promises[settings.theme];
   setText('hint',intro);
+  setText('takeOn',isDaily(shared)?'挑战分数':'同局挑战');
+  setText('fresh',isDaily(shared)?'回到首页':'自己组一局');
   setText('playText',shared?'看回放':'开抢！');setText('setupText',names.length+' 人 · 换玩法');
   resetPlayers();updateNames();layout()
 }
 function start(clip,action='replay'){
   cancelMovie();
   if($('result').open)$('result').close();
-  slow=null;duel=null;lastPrompt='';
-  const race=action==='challenge';
-  mode=clip&&!race?'replay':'play';
+  slow=null;duel=null;rival=null;ghost=null;lastPrompt='';
+  const race=action==='challenge',daily=isDaily(clip);
+  if(daily&&!returnParty&&!shared)returnParty={names:names.slice(),settings:{...settings,styles:settings.styles.slice()}};
+  mode=clip&&!race&&action!=='retry'?'replay':'play';
   if(clip){
     names=clip.n.slice();settings=configOf(clip);
     match={...clip};
-    if(race){
+    if(daily){
+      if(race)match.ref=clip.a.map(pair=>pair.slice());
+      if(mode==='play')match.a=[];
+      if(match.ref){
+        rival=outcome({...match,a:match.ref}).score;
+        if(mode==='play')ghost=makeSim(match.s)
+      }
+    }else if(race){
       duel=outcome(clip).winner;
       match.a=[];match.ref=clip.a.map(pair=>pair.slice());
     }else if(clip.ref)duel=outcome({...clip,a:clip.ref}).winner;
@@ -1271,10 +1584,12 @@ function start(clip,action='replay'){
   }
   shared=null;stamp=0;debt=0;lastTick=0;previousOwner=-1;
   sim=newSim(match.s);resetPlayers();updateNames();
-  for(const id of ['titleArea','labels','startZone'])hide(id);
-  hide('hud',false);hide('boostbar',false);hide('keys',mode==='replay');hide('replayQuit',mode!=='replay');
+  for(const id of ['titleArea','labels','startZone','daily'])hide(id);
+  hide('hud',false);hide('boostbar',false);hide('keys',daily||mode==='replay');hide('replayQuit',mode!=='replay');
+  hide('dailyBoost',!daily||mode==='replay');hide('points',!daily);
+  $('game').classList.toggle('dailyGame',daily);
   $('game').classList.toggle('focus',action==='highlight');
-  setText('live',race?'试试让「'+names[duel]+'」交出冠军！':'谁能抢到第一口？');
+  setText('live',daily?'盯紧红帽，叼得越久分越高！':race?'试试让「'+names[duel]+'」交出冠军！':'谁能抢到第一口？');
   if(action==='highlight'){
     const turn=outcome(clip).transfer;
     slow={turn,end:Math.min(900,turn+36)};
@@ -1283,19 +1598,35 @@ function start(clip,action='replay'){
   $('clock').style.color='white';setText('clock',clockText(sim.tick));syncKeys();chirp(500);chirp(720,.14,.09);layout()
 }
 function commentary(id,seq){
+  if(isDaily(match))return id===0?(sim.tick>=840?'红帽压哨抢到！':'叼住了！每秒 +60 分'):'「'+names[id]+'」抢走了薯条！';
   const who='「'+names[id]+'」';
   if(previousOwner<0)return who+'抢到第一口！';
   if(sim.tick>=840)return who+'压哨截胡！';
-  if(sim.tick>680&&settings.theme)return who+['','奶茶店见！','冲向洗碗池！','钱包准备好！'][settings.theme];
+  if(sim.tick>680&&settings.theme)return who+['','奶茶店见！','冲向洗碗池！','钱包准备好！','外卖柜见！','麦克风拿好！','准备按快门！','红包准备好！'][settings.theme];
   const words=['叼走了薯条！','打包就跑！','只给别人留了盐！','说好只闻闻的！','连酱都没来得及蘸！','快到只剩残影！'];
   return who+words[(seq+id)%words.length]
 }
 function finish(){
+  const daily=isDaily(match),played=mode==='play';
   setText('clock','0.0');mode='done';
-  if(isClassic())paintReport($('report'),sim,names,lastTick,previousOwner);
-  else paintPartyReport($('report'),sim,names,lastTick,previousOwner,{...settings,title:titleOf(settings)});
-  $('report').setAttribute('aria-label',names[sim.owner]+' 赢得最后一根薯条！'+sim.birds.map((b,i)=>names[i]+'持有'+(b.hold/60).toFixed(1)+'秒，抢断'+b.steals+'次').join('。'));
+  let label;
+  if(daily){
+    const score=dailyScore(sim),best=played?storeBest(match,score):personalBest(match.d)?.score;
+    paintDailyReport($('report'),sim,names,match,best??null,rival);
+    label=match.d+' 每日擂台 · 红帽 '+score+' 分，'+dailyMedal(score)+'。'+(rival===null?'':score===rival?'平局。':score>rival?'挑战成功。':'还差 '+(rival-score)+' 分追平。');
+    setText('score',score)
+  }else{
+    if(isClassic())paintReport($('report'),sim,names,lastTick,previousOwner);
+    else paintPartyReport($('report'),sim,names,lastTick,previousOwner,{...settings,title:titleOf(settings)});
+    label=names[sim.owner]+' 赢得最后一根薯条！'+awardTitle(sim,lastTick)+'。'
+  }
+  $('report').setAttribute('aria-label',label+sim.birds.map((b,i)=>names[i]+'持有'+(b.hold/60).toFixed(1)+'秒，抢断'+b.steals+'次').join('。'));
+  $('duels').classList.toggle('dailyActions',daily);
+  setText('challenge',daily?'挑战此分':'同局挑战');setText('change',daily?'回首页':'换人');
+  setText('again',daily?'再刷一次':'再抢一局');
+  $('link').querySelector('span').textContent=daily?'同日比得分':'含昵称和回放';
   hide('notice',duel===null);hide('manual');hide('link',!['https:','http:'].includes(location.protocol));
+  hide('send',$('link').hidden||typeof navigator.share!=='function');
   if(duel!==null)setText('notice',duel===sim.owner?'守擂成功！「'+names[duel]+'」还是冠军。':
     '挑战成功！「'+names[sim.owner]+'」从「'+names[duel]+'」手里抢走了冠军！');
   $('result').showModal();$('result').scrollTop=0;
@@ -1335,15 +1666,25 @@ function readMatch(){
       const binary=atob(encoded.replaceAll('-','+').replaceAll('_','/'));
       raw=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(binary,c=>c.charCodeAt(0)));
     }else raw=decodeURIComponent(embedded);
-    const {n,s,a,v,t='',g=0,p,ref}=JSON.parse(raw);
+    const payload=JSON.parse(raw);
+    const {n,s,a,v,t='',g=0,p,ref,d}=payload;
     const validText=(v,max)=>typeof v==='string'&&clean(v,max)===v&&v.isWellFormed?.()!==false;
     const range=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
     if(!range(s,1,0xffffffff)||!Array.isArray(n)||!range(n.length,2,12)||
        !n.every(v=>validText(v,6)&&v.length>0))return null;
     const out={n,s,a};
+    if(v===3){
+      if(s!==dailySeed(d)||n.length!==4||n.some((name,i)=>name!==defaults[i])||
+         !validDailyActions(a)||(ref!==undefined&&!validDailyActions(ref))||
+         Object.keys(payload).some(k=>!['v','s','d','n','a','ref'].includes(k)))return null;
+      const round=dailyClip(d,a);
+      if(ref!==undefined)round.ref=ref;
+      return round
+    }
+    if(d!==undefined)return null;
     if(v===2){
       if(!Array.isArray(p)||p.length!==n.length||!p.every(x=>range(x,0,3))||
-        !range(g,0,3)||!validText(t,10))return null;
+        !range(g,0,themes.length-1)||!validText(t,10))return null;
       Object.assign(out,{v,t,g,p})
     }else if(v!==undefined||n.length!==4||p!==undefined||g!==0||t!=='')return null;
     function inputs(actions){
@@ -1393,7 +1734,7 @@ $('form').onsubmit=e=>{
 for(const d of document.querySelectorAll('dialog')){
   const x=document.createElement('button');x.className='round close';x.setAttribute('aria-label','关闭');x.innerHTML=icon('M6 6L18 18 M6 18L18 6');x.onclick=()=>d.close();d.append(x);
   d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
-  d.addEventListener('close',()=>{if(d.id==='result'){cancelMovie();if(mode==='done')home()}});
+  d.addEventListener('close',()=>{if(d.id==='result'&&!d.open){cancelMovie();if(mode==='done')home()}});
 }
 $('help').onclick=()=>$('rules').showModal();
 $('gotit').onclick=()=>$('rules').close();
@@ -1404,6 +1745,30 @@ function remainingGap(){
 function syncKeys(){
   const left=3-match.a.length;
   const gap=remainingGap();
+  if(isDaily(match)){
+    const me=sim.owner===0;
+    setText('score',sim.birds[0].hold);
+    $('points').classList.toggle('carry',me);
+    if(mode==='play'){
+      const charge=$('dailyBoost');
+      const locked=left<=0||gap>0;
+      if(charge.disabled!==locked)charge.disabled=locked;
+      if(locked)charge.style.setProperty('--charged',(left?(1-gap/BOOST_GAP)*100:0)+'%');
+      const label=!left?'冲刺用完了':gap?(Math.ceil(gap/6)/10).toFixed(1)+' 秒后就绪':me?'带薯条快跑':'红帽冲刺';
+      const prompt=label+'，剩 '+left+' 次';
+      if(lastPrompt!==prompt){
+        setText('boostLabel',label);
+        charge.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('spent',i>=left));
+        charge.setAttribute('aria-label',prompt);
+        lastPrompt=prompt
+      }
+      const diff=ghost?sim.birds[0].hold-ghost.birds[0].hold:0;
+      const lead=diff===0?'暂时持平':diff>0?'领先 '+diff+' 分':'落后 '+(-diff)+' 分';
+      const target=ghost?'擂主 '+rival+' 分 · '+lead:'终场叼住 +120 分';
+      setText('instruction',target+' · '+(left?'剩 '+left+' 次冲刺':'冲刺用完'));
+      return
+    }
+  }
   const prompt=mode==='replay'?(slow?'决胜瞬间 · 0.4 倍速':'比赛回放'):!left?'冲刺用完了，接下来全靠它们自己！':
     gap?(Math.ceil(gap/6)/10).toFixed(1)+' 秒后可冲刺 · 剩 '+left+' 次':(duel===null?'点名字帮它冲刺！':'换掉冠军「'+names[duel]+'」 · ')+ '还剩 '+left+' 次';
   if(lastPrompt===prompt)return;
@@ -1412,24 +1777,32 @@ function syncKeys(){
   keys.forEach(el=>el.disabled=left<=0||gap>0);
 }
 function boost(i){
-  if(i<0||i>=names.length||mode!=='play'||isBusy()||match.a.length>=3||remainingGap())return;
+  if(i<0||i>=names.length||mode!=='play'||isBusy()||(isDaily(match)&&i!==0)||match.a.length>=3||remainingGap())return;
   match.a.push([sim.tick,i]);syncKeys()
 }
 $('start').onclick=()=>start(shared);
 $('takeOn').onclick=()=>start(shared,'challenge');
+$('dailyBoost').onclick=()=>boost(0);
 $('challenge').onclick=()=>start(match,'challenge');
 $('highlight').onclick=()=>start(match,'highlight');
 $('fresh').onclick=()=>{shared=null;home()};
-$('again').onclick=()=>start(null);
+$('again').onclick=()=>isDaily(match)?start(match,'retry'):start(null);
 $('watch').onclick=()=>start(match);
 $('change').onclick=()=>$('result').close();
 $('replayQuit').onclick=()=>finishReplay();
-window.addEventListener('keydown',e=>{if(!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key.length===1)boost(shortcuts.indexOf(e.key))});
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
+  if(e.key===' '&&mode==='play'&&isDaily(match)&&!isBusy()){
+    e.preventDefault();if(!e.repeat)boost(0);return
+  }
+  if(!e.repeat&&e.key.length===1)boost(shortcuts.indexOf(e.key))
+});
 function finishReplay(){
   while(sim.tick<900)advance(true);finish()
 }
 function advance(silent=false){
   const input=match.a.find(([f])=>sim.tick===f),last=sim.owner;
+  if(ghost)ghost.step(match.ref.some(([at])=>at===sim.tick)?0:-1);
   sim.step(input?input[1]:-1);
   if(input&&!silent)chirp(390,.14);
   if(last!==sim.owner){
@@ -1444,23 +1817,37 @@ function saveBlob(blob,name,notice){
   setText('notice',notice);hide('notice',false)
 }
 $('save').onclick=()=>$('report').toBlob(b=>{if(b)saveBlob(b,'海鸥战报-'+match.s+'.png','已生成战报图，可在浏览器下载记录中查看。')});
-$('link').onclick=async()=>{
+function shareURL(){
   const bytes=new TextEncoder().encode(JSON.stringify(match));
   const encoded=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-  const url=new URL('./',location.href).href+'#m='+encoded;
+  return new URL('./',location.href).href+'#m='+encoded
+}
+$('send').onclick=async()=>{
+  const round=match;
+  const title='最后一根薯条 · '+(isDaily(match)?'每日擂台':titleOf(settings));
+  const text=isDaily(match)?'我拿了 '+dailyScore(sim)+' 分，称号「'+dailyMedal(dailyScore(sim))+'」！同一局，你能超过我吗？':
+    '「'+names[sim.owner]+'」拿下了「'+awardTitle(sim,lastTick)+'」！换你用三次冲刺改写结局。';
+  try{await navigator.share({title,text,url:shareURL()})}
+  catch(e){
+    if(e.name==='AbortError'||match!==round||!$('result').open)return;
+    setText('notice','系统分享未能打开，请点「复制挑战链接」。');hide('notice',false)
+  }
+};
+$('link').onclick=async()=>{
+  const url=shareURL();
   try{
     await navigator.clipboard.writeText(url);
     hide('manual');setText('notice','已复制链接，朋友可看回放或同局挑战。');
   }catch{
     const input=$('manual');input.value=url;input.hidden=false;input.focus();input.select();
-    setText('notice','请手动复制上方链接。收到链接的人可看到昵称。');
+    setText('notice',isDaily(match)?'请复制上方链接，朋友可以同日对擂。':'请手动复制上方链接。收到链接的人可看到昵称。');
   }
   hide('notice',false)
 };
 $('share').onclick=()=>{
   const payload=encodeURIComponent(JSON.stringify(match));
   const html=pristine.replace(/<meta name="match" content="[^"]*">/,'<meta name="match" content="'+payload+'">');
-  saveBlob(new Blob([html],{type:'text/html;charset=utf-8'}),'海鸥回放-'+match.s+'.html','回放含昵称。用浏览器打开文件就能挑战。')
+  saveBlob(new Blob([html],{type:'text/html;charset=utf-8'}),isDaily(match)?'每日擂台-'+match.d+'.html':'海鸥回放-'+match.s+'.html',isDaily(match)?'浏览器打开文件，就能挑战同一天的分数。':'回放含昵称。用浏览器打开文件就能挑战。')
 };
 function point(i){
   if(lobbyPositions)return lobbyPositions[i];
@@ -1590,7 +1977,9 @@ function drawScene(ctx,sim,w,h,scale,playY,now,mode,lastTick,point,names,film=fa
         ctx.lineWidth=2;ctx.strokeStyle=playerColors[id];ctx.stroke();ctx.restore();
       }
       placed.push({x,y,tw});
-      box(ctx,x-tw/2,y-th/2,tw,th,th/2,has?'#ffdc32':'#fffdf7',2,has?INK:playerColors[id]);ctx.fillStyle=INK;ctx.fillText(label,x,y,tw-8);
+      const hero=isDaily(match)&&id===0;
+      box(ctx,x-tw/2,y-th/2,tw,th,th/2,has?'#ffdc32':hero?'#ca312d':'#fffdf7',2,has||hero?INK:playerColors[id]);
+      ctx.fillStyle=hero&&!has?'white':INK;ctx.fillText(label,x,y,tw-8);
       if(has)sparkle(ctx,x+tw/2,y-th/2,7,'#ffca28',2);
     }
   }
@@ -1611,6 +2000,7 @@ function frame(t){
 document.addEventListener('visibilitychange',()=>stamp=0);
 window.addEventListener('resize',layout);
 drawLogo();home();requestAnimationFrame(frame);
+if(location.hash==='#daily')showDaily();
 document.fonts.ready.then(()=>{drawLogo();layout()});
 // Render the match from its seed and inputs, independently of the visible playfield.
 const supportedMovies=['video/mp4;codecs=avc1.42e01f,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4;codecs=avc1.42e01f','video/webm;codecs=vp8'];
@@ -1681,7 +2071,8 @@ $('movie').onclick=()=>{
     }
     const intro=t<1700;
     c.drawImage($('logo'),75,46,570,114);
-    const line=intro?(isClassic()?'猜猜谁能吃到最后一口？':titleOf(settings)):prev<0?'开抢！':'「'+n[prev]+'」叼走了薯条！';
+    const line=isDaily(match)?(intro?'每日擂台 · '+match.d:'红帽 '+replay.birds[0].hold+' 分 · 终场叼住 +120'):
+      intro?(isClassic()?'猜猜谁能吃到最后一口？':titleOf(settings)):prev<0?'开抢！':'「'+n[prev]+'」叼走了薯条！';
     text(line,360,223,42,668,INK,'#fff',7);
     const time=clockText(target);
     box(c,245,289,230,88,34,INK);

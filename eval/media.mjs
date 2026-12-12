@@ -7,11 +7,17 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const { values } = parseArgs({ options: {
-  html: { type: 'string' }, out: { type: 'string' }, 'video-out': { type: 'string' }, party: { type: 'boolean' }
+  html: { type: 'string' }, out: { type: 'string' }, 'video-out': { type: 'string' },
+  party: { type: 'boolean' }, daily: { type: 'boolean' }
 } });
 const source = values.html ? pathToFileURL(resolve(values.html)) : new URL('../index.html', import.meta.url);
-const party = !!values.party;
-const result = { suite: party ? 'party-media' : 'media', ok: false, seed: 2704 };
+const party = !!values.party, daily = !!values.daily;
+assert(!(daily && party), 'Use --party or --daily separately');
+// Fixed daily share, including a winning steal at tick 881. Independent of the system clock.
+const clip = { v:3, d:'2026-12-12', s:2674131842, n:['我不饿','你吃吧','我就尝尝','我在减肥'],
+  a:[[204,0],[440,0],[858,0]] };
+if (daily) source.hash = 'm='+Buffer.from(JSON.stringify(clip)).toString('base64url');
+const result = { suite: daily ? 'daily-media' : party ? 'party-media' : 'media', ok: false, seed: daily ? clip.s : 2704 };
 let browser;
 try {
   browser = await launchBrowser();
@@ -20,10 +26,10 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   page.on('download', d => downloads.push(d));
   await page.route(/^https?:/, route => route.abort());
-  await page.addInitScript(({ seed, party }) => {
-    // Both fixtures end with a last-second steal.
+  await page.addInitScript(({ seed, party, daily }) => {
+    // Daily mode must restore the seed and inputs from the share itself.
     const random = crypto.getRandomValues.bind(crypto);
-    crypto.getRandomValues = a => a instanceof Uint32Array && a.length === 1 ? a.fill(seed) : random(a);
+    if (!daily) crypto.getRandomValues = a => a instanceof Uint32Array && a.length === 1 ? a.fill(seed) : random(a);
     // Observe the actual canvas text and encoder, without substituting a fake recorder.
     window.reportWords = [];
     window.movieWords = new Set();
@@ -31,7 +37,7 @@ try {
     const fill = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (...args) {
       if (this.canvas.id === 'report') window.reportWords.push(String(args[0]));
-      if (party && !this.canvas.id && this.canvas.width === 720 && this.canvas.height === 1280)
+      if ((party || daily) && !this.canvas.id && this.canvas.width === 720 && this.canvas.height === 1280)
         window.movieWords.add(String(args[0]));
       return fill.apply(this, args);
     };
@@ -42,7 +48,7 @@ try {
         return start.apply(this, args);
       };
     }
-  }, { seed: result.seed, party });
+  }, { seed: result.seed, party, daily });
   await page.goto(source.href);
   if (party) {
     assert(await page.locator('#setup').isVisible(), 'Page does not support party mode');
@@ -61,6 +67,11 @@ try {
   assert.equal(names.length, party ? 12 : 4);
   assert.equal(new Set(names).size, names.length);
   await page.click('#start');
+  if (daily) {
+    assert(await page.locator('#replayQuit').isVisible(), 'Daily link was not restored as a replay');
+    assert.deepEqual(await page.evaluate(() => match), clip);
+    await page.click('#replayQuit');
+  }
   await page.locator('#result[open]').waitFor({ timeout: 45000 });
   assert(await page.locator('#movie').isVisible(), 'This browser does not offer video export');
   if (party) {
@@ -69,6 +80,27 @@ try {
     }));
     assert.deepEqual(result.party, { title:'周五奶茶局', theme:1,
       styles:names.map((_,i)=>i%4), lastTick:881, winner:11 });
+  }
+  if (daily) {
+    const { state, words, label } = await page.evaluate(() => ({
+      state:{ day:match.d, tick:sim.tick, lastTick, winner:names[sim.owner], hold:sim.birds[0].hold,
+        steals:sim.birds[0].steals, score:Number(document.querySelector('#score').textContent) },
+      words:window.reportWords, label:document.querySelector('#report').getAttribute('aria-label')
+    }));
+    assert.deepEqual(state,{day:clip.d,tick:900,lastTick:881,winner:clip.n[0],hold:212,steals:3,score:332});
+    const bonus = state.score-state.hold;
+    assert.equal(bonus,120);
+    const medal = '抢薯能手';
+    assert.ok(label.startsWith(clip.d+' 每日擂台 · 红帽 332 分，'+medal+'。'));
+    assert.ok(label.includes(clip.n[0]+'持有3.5秒，抢断3次'));
+    for (const text of ['每日擂台',clip.d,medal,'15 秒   ·   红帽抢断 3 次'])
+      assert.ok(words.includes(text),'Missing daily poster text: '+text);
+    for (const [key,value] of [['红帽得分','332'],['终场赢家',clip.n[0]],['叼了 3.5 秒','212 分'],
+      ['终场奖励','+120 分'],['本机最高','未挑战']]) {
+      assert.ok(words.includes(key),'Missing daily poster field: '+key);
+      assert.equal(words[words.indexOf(key)+1],value,key);
+    }
+    result.daily = { ...state, bonus, medal };
   }
 
   // Reopen the actual downloads. Playwright owns temporary files and cleans them on close.
@@ -87,10 +119,18 @@ try {
   }
 
   await download('#save', /\.png$/);
-  result.png = await page.evaluate(async ({names,party}) => {
+  result.png = await page.evaluate(async ({names,party,daily}) => {
     const file = document.querySelector('#assetCheck').files[0];
     const img = await createImageBitmap(file);
     const report = document.querySelector('#report');
+    const canvas = new OffscreenCanvas(img.width, img.height);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
+    const expected = report.getContext('2d').getImageData(0, 0, img.width, img.height).data;
+    if (!pixels.every((v, i) => v === expected[i])) throw Error('Downloaded PNG differs from the result');
+    const info = { width:img.width, height:img.height, bytes:file.size };
+    if (daily) return { ...info, winnerIndex:sim.owner };
     const label = report.getAttribute('aria-label');
     const winner = names.find(n => label.startsWith(n + ' 赢得'));
     const words = window.reportWords;
@@ -110,18 +150,12 @@ try {
     if (party && !words.includes('周五奶茶局')) throw Error('Missing custom title');
     if (!winner || rows[0] !== winner || !words.includes(badge) || words[words.indexOf(badge) + 1] !== winner)
       throw Error('Report winner does not match the score table');
-    const canvas = new OffscreenCanvas(img.width, img.height);
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(img, 0, 0);
-    const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
-    const expected = report.getContext('2d').getImageData(0, 0, img.width, img.height).data;
-    if (!pixels.every((v, i) => v === expected[i])) throw Error('Downloaded PNG differs from the result');
-    return { width: img.width, height: img.height, bytes: file.size, winnerIndex: names.indexOf(winner),
+    return { ...info, winnerIndex: names.indexOf(winner),
       rows: stats.length, heldSeconds: +stats.reduce((a,b) => a+b).toFixed(1) };
-  }, {names,party});
+  }, {names,party,daily});
   assert.deepEqual([result.png.width, result.png.height], [900, 1040]);
-  assert(result.png.heldSeconds > 10 && result.png.heldSeconds <= 15.2);
-  assert.equal(result.png.winnerIndex, party ? 11 : 1, 'Unexpected winner for sample 2704');
+  if (!daily) assert(result.png.heldSeconds > 10 && result.png.heldSeconds <= 15.2);
+  assert.equal(result.png.winnerIndex, daily ? 0 : party ? 11 : 1, 'Unexpected winner for seed '+result.seed);
 
   const movie = page.locator('#movie');
   await movie.click();
@@ -132,14 +166,20 @@ try {
     && window.recorders[0].stream.getTracks().every(t => t.readyState === 'ended'));
   assert.equal(downloads.length, 1, 'Cancellation unexpectedly triggered a download');
   result.cancelled = true;
-  if (party) await page.evaluate(() => window.movieWords.clear());
+  if (party || daily) await page.evaluate(() => window.movieWords.clear());
   await movie.click();
   await page.waitForFunction(() => document.querySelector('#movie').textContent !== '取消录制',
     undefined, { timeout: 45000 });
   assert.match(await movie.innerText(), /下载/, await page.innerText('#notice'));
   const ext = await download('#movie', /\.(mp4|webm)$/);
   assert.equal(downloads.length, 2);
-  result.video = await page.evaluate(async ({ext,party}) => {
+  result.video = await page.evaluate(async ({ext,party,daily}) => {
+    if (daily) {
+      for (const word of ['每日擂台 · 2026-12-12','红帽 0 分 · 终场叼住 +120','累计持有时间','我不饿'])
+        if (!window.movieWords.has(word)) throw Error('Missing daily movie text: '+word);
+      if (![...window.movieWords].some(w => /^红帽 [1-9]\d+ 分 · 终场叼住 \+120$/.test(w)))
+        throw Error('Daily video never shows the player earning points');
+    }
     if (party) {
       const expected = ['周五奶茶局', '累计持有时间', ...names.map((_,i)=>String(i+1)),
         '「'+names[11]+'」叼走了薯条！'];
@@ -188,14 +228,18 @@ try {
       audioChannels: audio.numberOfChannels, audioPeak: peak(0, 22), audioSeconds: +audio.duration.toFixed(3),
       introPeak: peak(0, 1), finishPeak: peak(16.5, 17.7),
       reportMeanError: difference(0,0,720,832),
-      winnerMeanError: party ? difference(300,160,365,76) : difference(336,175,328,70),
+      winnerMeanError: daily ? difference(366,410,255,56) : party ? difference(300,160,365,76) : difference(336,175,328,70),
+      ...(daily ? { scoreMeanError:difference(337,148,270,136), medalMeanError:difference(403,285,210,62),
+        bonusMeanError:difference(263,535,194,59) } : {}),
       ...(party ? {scoresMeanError:[difference(26,410,334,352),difference(360,410,334,352)]} : {}) };
-  }, {ext,party});
+  }, {ext,party,daily});
   const v = result.video;
   assert.deepEqual([v.width, v.height], [720, 1280]);
   assert(v.seconds >= 19 && v.seconds <= 22 && v.decodedFrames > 60, 'Invalid video duration or frame count');
   assert(v.audioChannels >= 1 && v.audioPeak > 0.005, 'Missing or silent audio');
   assert(v.reportMeanError < 12 && v.winnerMeanError < 15, 'Video ending differs from the winner report');
+  if (daily) assert([v.scoreMeanError,v.medalMeanError,v.bonusMeanError].every(n=>n<15),
+    'Video daily score, medal or bonus differs from the PNG');
   if (party) assert(v.scoresMeanError.every(n=>n<15), 'Video score columns differ from the PNG');
   assert(Math.abs(v.audioSeconds - v.seconds) < 1, 'Audio timeline does not span the recording');
   assert(v.introPeak < 0.005 && v.finishPeak > 0.005, 'Sound effects do not match intro and victory timing');

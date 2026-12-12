@@ -84,6 +84,7 @@ async function inspect(nicknames) {
   }
   const start = ['#help', '#sound', '.tag', '#start']
   if (select('#setup')) start.push('#setup')
+  if (select('#daily')) start.push('#daily')
   measure('start', start, ['#logo', '#hint'])
   select('#start').click()
   measure('play', ['#help', '#sound', '.key'], ['#clock', '#live', '#instruction'])
