@@ -27,13 +27,16 @@ const summary = {
 }
 const suites = ['simulation', 'play', 'layout', 'labels']
 if (!baseline) suites.push('party-sim', 'party-play', 'daily-sim', 'daily-play', 'social')
+const social = ['board','rooms','persona','poster','collection','wardrobe']
+if (!baseline) suites.push(...social)
 if (!quick) suites.push('media')
 if (!quick && !baseline) suites.push('party-media', 'daily-media')
-if (!baseline) suites.unshift('sync-replay')
+if (!baseline) suites.unshift('vendor','sync-replay')
 for (const suite of suites) {
   const path = join(dir, suite + '.json')
-  const args = suite === 'sync-replay' ? ['--check'] : ['--html', html, '--out', path]
-  if ((suite === 'simulation' || suite.endsWith('-sim')) && quick) args.push('--quick')
+  const checkOnly = ['vendor','sync-replay'].includes(suite)
+  const args = checkOnly ? ['--check'] : ['--html', html, '--out', path]
+  if ((suite === 'simulation' || suite.endsWith('-sim') || social.includes(suite)) && quick) args.push('--quick')
   if (suite === 'party-media') args.push('--party')
   if (suite === 'daily-media') args.push('--daily')
   if (suite === 'media' && video) args.push('--video-out', video)
@@ -47,7 +50,7 @@ for (const suite of suites) {
   const pass = status === 0
   summary.results[suite] = pass
   if (!pass) process.exitCode = 1
-  console.log(pass ? 'PASS' : 'FAIL', suite, suite === 'sync-replay' ? '' : path)
+  console.log(pass ? 'PASS' : 'FAIL', suite, checkOnly ? '' : path)
 }
 if (createHash('sha256').update(readFileSync(html, 'utf8').replaceAll('\r\n','\n')).digest('hex') !== summary.htmlSha256) {
   console.error('Game changed during evaluation. Rerun before publishing.')

@@ -13,7 +13,8 @@ const source = await readFile(values.html, 'utf8')
 const sizes = [
   [320, 568], [360, 640], [390, 844], // portrait phones
   [568, 320], [667, 375], [844, 390], // landscape phones
-  [768, 1024], [1024, 768], [1366, 768]
+  [768, 1024], [1024, 768], [1366, 768],
+  ...(source.includes('id="club"') ? [[1280, 960]] : [])
 ]
 // A trimmed suffix makes all four boost targets look the same.
 const longNames = [...'一二三四'].map(n => '薯条参赛者' + n)
@@ -85,6 +86,7 @@ async function inspect(nicknames) {
   const start = ['#help', '#sound', '.tag', '#start']
   if (select('#setup')) start.push('#setup')
   if (select('#daily')) start.push('#daily')
+  if (select('#club')) start.push('#friends','#album')
   measure('start', start, ['#logo', '#hint'])
   select('#start').click()
   measure('play', ['#help', '#sound', '.key'], ['#clock', '#live', '#instruction'])
@@ -92,6 +94,7 @@ async function inspect(nicknames) {
   finishReplay()
   const result = ['#result .close', '#save', '#again', '#watch', '#share', '#change']
   if (select('#duels')) result.push('#challenge', '#highlight')
+  if (select('#cardButton')) result.push('#cardButton')
   if (!select('#movie').hidden) result.push('#movie')
   if (select('#link') && !select('#link').hidden) result.push('#link')
   measure('result', result, ['#report'])
