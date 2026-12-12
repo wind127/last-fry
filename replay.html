@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="match" content="%7B%22n%22%3A%5B%22%E6%88%91%E4%B8%8D%E9%A5%BF%22%2C%22%E4%BD%A0%E5%90%83%E5%90%A7%22%2C%22%E6%88%91%E5%B0%B1%E5%B0%9D%E5%B0%9D%22%2C%22%E6%88%91%E5%9C%A8%E5%87%8F%E8%82%A5%22%5D%2C%22s%22%3A2704%2C%22a%22%3A%5B%5D%7D">
 <title>最后一根薯条 · 海鸥争夺赛</title>
@@ -31,7 +31,7 @@ nav{position:absolute;right:clamp(12px,3.4vw,56px);top:max(16px,env(safe-area-in
 #keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .key{font-size:clamp(15px,2.4vh,22px);padding:.55em .3em;gap:.35em;min-width:0;background:linear-gradient(0deg,var(--color) 13%,white 14%);border-radius:16px}
 .key i{display:grid;place-items:center;background:var(--ink);border-radius:6px;width:1.25em;height:1.25em;font-weight:900;font-style:normal;color:white;font-size:.8em}
-.key span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.key:disabled{opacity:.67}
+.key span{white-space:normal;line-height:1.4;min-width:0;overflow-wrap:anywhere;text-wrap:balance}.key i{flex:none}.key:disabled{opacity:.67}
 #replayQuit{margin:auto}
 dialog{border:3px solid var(--ink);border-radius:29px;color:var(--ink);box-shadow:0 7px var(--ink);background:var(--paper);width:min(390px,92vw);padding:26px;overflow:auto;max-height:91dvh}
 dialog::backdrop{background:#05274673;backdrop-filter:blur(4px)}
@@ -45,6 +45,12 @@ dialog .btn.go{width:100%;margin-top:18px}
 #result .actions{display:flex;gap:10px;margin:12px 3px}.actions .btn{flex:1;font-size:16px;padding:.6em .5em;border-width:2.5px;border-radius:13px}.actions .btn.go{margin:0;width:auto}
 #result .textlink{font-size:clamp(13px,3vw,14px);margin:2px .22em;padding:4px 3px}#result .close{top:19px;right:19px}
 #notice{margin:4px;font-size:13px}
+#link{width:calc(100% - 6px);margin:0 auto 8px;background:#ffdc56;font-size:16px;padding:.46em;border-width:2.5px;border-radius:13px}
+#link span{font-size:12px;font-weight:650}
+#manual{max-width:100%;width:100%;padding:4px;font-size:16px;border:2px solid var(--ink);border-radius:8px}
+#tools{min-width:0}
+.extras{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap}
+@media(max-width:850px){.key i{display:none}.key{font-size:clamp(14px,3.8vw,17px);min-height:46px}}
 @media (hover:hover){button:hover:not(:disabled){filter:brightness(1.05)}.tag:not(:disabled):hover,.round:hover{background:#fff2a7}.tag:not(:disabled):hover:after{border-top-color:#fff2a7}.textlink:hover{color:#07569d}}
 @media (max-width:700px){
 nav{top:max(12px,env(safe-area-inset-top));gap:9px}.round{border-width:2.5px;width:36px}.round svg{width:20px;height:20px}
@@ -55,21 +61,75 @@ nav{top:max(12px,env(safe-area-inset-top));gap:9px}.round{border-width:2.5px;wid
 #clock{font-size:clamp(50px,14vw,72px);-webkit-text-stroke-width:6px}#hud{top:6%}#live{margin:2vh 0 0}
 }
 @media (max-height:660px){#hint{font-size:14px;margin-top:3px}#titleArea{width:min(71%,63vh)}#startZone{bottom:4.7%}#boostbar{bottom:3.8%}#instruction{margin-bottom:7px}#result{padding:9px}#result .actions{margin:9px 1px}.tag{font-size:14px}#start{font-size:22px}}
+@media(max-width:500px){
+  .key{font-size:clamp(14px,3.8vw,17px);padding:.39em .16em}
+  #result{width:min(92vw,calc((91dvh - 176px)*.865 + 24px));min-width:min(280px,92vw)}
+  #result:has(#manual:not([hidden])){width:min(92vw,calc((91dvh - 235px)*.865 + 24px));min-width:min(244px,92vw)}
+  #result .actions .btn{font-size:15px}
+  #result .textlink{margin:2px 0}
+}
+@media (orientation:landscape) and (max-height:540px){
+  #game{min-height:300px}
+  nav{top:10px;right:max(16px,env(safe-area-inset-right));gap:10px}
+  .round{width:34px;border-width:2px}
+  .round svg{width:18px;height:18px}
+  #titleArea{top:1%;width:min(49%,63dvh)}
+  #hint{font-size:clamp(12px,3.45dvh,15px);margin:2px -11vw;letter-spacing:0}
+  #startZone{bottom:4%;flex-direction:row;gap:12px}
+  #start{font-size:clamp(18px,5.1dvh,24px);padding:.35em 1.12em;border-width:3px}
+  #fresh{white-space:nowrap;font-size:14px}
+  .tag{font-size:clamp(12px,3.5dvh,15px);border-width:2px;border-radius:10px;padding:.18em .52em;box-shadow:0 2px var(--ink)}
+  .tag:before,.tag:after{border-width:7px;border-bottom:0;left:calc(50% - 7px)}
+  .tag:before{margin-top:3px}
+  #hud{top:1%}
+  #clock{font-size:clamp(32px,10.6dvh,54px);-webkit-text-stroke-width:5px;text-shadow:0 3px var(--ink)}
+  #live{font-size:clamp(14px,4.2dvh,18px);margin:1dvh 0 0}
+  #boostbar{bottom:3%;width:min(86%,660px)}
+  #instruction{margin-bottom:4px;font-size:clamp(12px,3.6dvh,16px)}
+  .key{padding:.35em .15em;font-size:clamp(14px,3.75dvh,17px);min-height:clamp(36px,10.5dvh,46px);border-width:2px;border-radius:12px;box-shadow:0 3px var(--ink)}
+  #replayQuit{font-size:14px;padding:.4em 1em}
+  #result[open]{display:grid;grid-template-columns:min(41vw,72dvh) minmax(0,1fr);width:min(94vw,calc(72dvh + 335px));align-items:center;gap:12px;padding:8px;max-height:96dvh;border-radius:22px}
+  #result .close{top:9px;right:9px;width:31px}
+  #result .actions{margin:6px 0 10px;gap:7px}
+  #result .actions .btn,#link{font-size:14px;padding:.54em .2em}
+  #result .textlink{font-size:13px;margin:3px 0}
+  #notice{line-height:1.3}
+  #rules{width:min(93vw,700px);padding:14px 22px}
+  #rules h2{margin-bottom:5px;font-size:19px}
+  #rules p{font-size:14px;margin:7px 0;line-height:1.35}
+  #gotit{margin:8px auto 4px;padding:.32em}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
 <main id="game">
 <canvas id="beach" aria-hidden="true"></canvas><canvas id="field" aria-label="海滩上四只海鸥争抢一根薯条"></canvas>
-<nav><button class="round" id="sound" aria-label="打开音效"></button><button class="round" id="help" aria-label="玩法说明"><svg viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 8 4c-2 1-3 2-3 3.5"></path><circle fill="currentColor" stroke="none" cx="12" cy="20" r="1.6"></circle></svg></button></nav>
+<nav><button class="round" id="sound" aria-label="打开音效"></button><button class="round" id="help" aria-label="玩法说明"><svg viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 8 4c-2 1-3 2-3 3.5"/><circle fill="currentColor" stroke="none" cx="12" cy="20" r="1.6"/></svg></button></nav>
 <header id="titleArea"><canvas id="logo" width="1600" height="320" role="img" aria-label="最后一根薯条"></canvas><p id="hint">点名字换成群友，15 秒后谁叼着薯条谁赢！</p></header>
 <div id="labels"></div>
-<div id="startZone"><button class="btn go" id="start"><svg viewBox="0 0 24 24"><path d="m5 3 16 9L5 21z"></path></svg><span id="playText">开抢！</span></button><button class="textlink" id="fresh" hidden="">自己组一局</button></div>
-<div id="hud" hidden=""><span id="clock"></span><p id="live" aria-live="polite"></p></div>
-<section id="boostbar" hidden=""><p id="instruction"></p><div id="keys"></div><button class="btn" id="replayQuit" hidden="">退出回放</button></section>
+<div id="startZone"><button class="btn go" id="start"><svg viewBox="0 0 24 24"><path d="m5 3 16 9L5 21z"/></svg><span id="playText">开抢！</span></button><button class="textlink" id="fresh" hidden>自己组一局</button></div>
+<div id="hud" hidden><span id="clock"></span><p id="live" aria-live="polite"></p></div>
+<section id="boostbar" hidden><p id="instruction"></p><div id="keys"></div><button class="btn" id="replayQuit" hidden>退出回放</button></section>
 </main>
-<dialog id="edit"><form id="form"><h2>这只海鸥叫……</h2><input id="name" aria-label="海鸥的名字" maxlength="6" placeholder="最多 6 个字" autocomplete="off"><button class="btn go" type="submit">就叫这个</button></form></dialog>
-<dialog id="rules"><h2>怎么玩？</h2><p>点海鸥头顶的名字，换成朋友的外号。开抢后，四只海鸥会自己追着薯条跑。</p><p>全场有 <b>3 次冲刺</b>。点下方名字或按数字键 1 到 4，帮那只海鸥抢薯条，或者叼着薯条逃跑。</p><p>15 秒一到，薯条在谁嘴里谁就赢。可以只围观，也可以把冲刺留到最后一秒。</p><p>赛后能保存战报图。支持录制的浏览器还能导出短视频。也可以把带名字和操作记录的回放网页发给朋友。他们也能用同一份文件开新局。</p><button class="btn go" id="gotit">知道了</button></dialog>
-<dialog id="result" aria-label="本局战报"><canvas id="report" width="900" height="1040"></canvas><div class="actions"><button class="btn" id="save">保存战报图</button><button class="btn go" id="again">再抢一局</button></div><button class="textlink" id="watch">看回放</button><button class="textlink" id="movie" hidden="">存视频</button><button class="textlink" id="share">存回放网页</button><button class="textlink" id="change">换人</button><p hidden="" id="notice" aria-live="polite"></p></dialog>
+<dialog id="edit" aria-labelledby="editTitle"><form id="form"><h2 id="editTitle">这只海鸥叫……</h2><input id="name" aria-label="海鸥的名字" maxlength="48" placeholder="最多 6 个字" autocomplete="off"><button class="btn go" type="submit">就叫这个</button></form></dialog>
+<dialog id="rules" aria-labelledby="rulesTitle">
+  <h2 id="rulesTitle">怎么玩？</h2>
+  <p>点海鸥头顶的名字换人。开抢后，四只海鸥会自己追着薯条跑。</p>
+  <p>全场共享 <b>3 次冲刺</b>，每次间隔 <b>1.5 秒</b>。点底部名字或按数字键 1 到 4，帮那只海鸥抢薯条，或者叼着薯条逃跑。</p>
+  <p>15 秒一到，薯条在谁嘴里谁就赢。可以只围观，也可以把最后一次冲刺留到终场。</p>
+  <p>赛后能分享战报和回放。回放包含四个昵称和冲刺记录。支持录制的浏览器还能保存短视频。</p>
+  <button class="btn go" id="gotit">知道了</button>
+</dialog>
+<dialog id="result" aria-label="本局战报">
+  <canvas id="report" width="900" height="1040"></canvas>
+  <div id="tools">
+    <div class="actions"><button class="btn" id="save">保存战报图</button><button class="btn go" id="again">再抢一局</button></div>
+    <button class="btn" id="link" hidden>复制回放链接<span>含昵称</span></button>
+    <input id="manual" hidden readonly aria-label="手动复制回放链接">
+    <div class="extras"><button class="textlink" id="watch">看回放</button><button class="textlink" id="movie" hidden>存视频</button><button class="textlink" id="share">存回放网页</button><button class="textlink" id="change">换人</button></div>
+    <p hidden id="notice" aria-live="polite"></p>
+  </div>
+</dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -574,6 +634,7 @@ function paintReport(canvas,sim,names,lastTick,previousOwner) {
 
 const pristine='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const defaults=['我不饿','你吃吧','我就尝尝','我在减肥'];
+const BOOST_GAP=90; // ticks between new inputs. Replays always consume their original actions.
 let names=defaults.slice(),match,mode='start',shared=null,sim=makeSim(1),lastTick=0,previousOwner=-1;
 const ctx=$('field').getContext('2d'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let w,h,scale,playW,playH,playY,now=0,stamp=0,debt=0,lastFrame=-1,soundOn=false,ac,editIndex=0;
@@ -583,16 +644,38 @@ const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></sv
 const tags=[],keys=[];
 const isBusy=()=>document.querySelector('dialog[open]');
 const clean=s=>Array.from(String(s).replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim()).slice(0,6).join('');
-const savedPayload=document.querySelector('meta[name=match]').content;
-if(savedPayload){
-  try {
-    const data=JSON.parse(decodeURIComponent(savedPayload));
-    if(data.n.length===4&&data.a.length<=3&&data.s>0){
-      names=data.n.map((v,i)=>clean(v)||defaults[i]);
-      shared={n:names.slice(),s:data.s>>>0,a:data.a.filter(([t,i])=>Number.isInteger(t)&&t>=0&&t<900&&Number.isInteger(i)&&i>=0&&i<=3)};
+// URL fragments stay on the device. Old self-contained matches still use a meta tag.
+function readMatch(){
+  const encoded=location.hash.startsWith('#m=')?location.hash.slice(3):'';
+  const embedded=document.querySelector('meta[name=match]').content;
+  if(!encoded&&!embedded)return null;
+  if(encoded.length>1024||embedded.length>2048)return null;
+  try{
+    let raw;
+    if(encoded){
+      if(!/^[\w-]+$/.test(encoded))return null;
+      const binary=atob(encoded.replaceAll('-','+').replaceAll('_','/'));
+      raw=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(binary,c=>c.charCodeAt(0)));
+    }else raw=decodeURIComponent(embedded);
+    const {n,s,a}=JSON.parse(raw);
+    if(!Number.isInteger(s)||s<1||s>0xffffffff||!Array.isArray(n)||n.length!==4||
+       !n.every(v=>typeof v==='string'&&clean(v)===v&&v.length>0&&v.isWellFormed?.()!==false)||
+       !Array.isArray(a)||a.length>3)return null;
+    let previous=-1;
+    for(const item of a){
+      if(!Array.isArray(item)||item.length!==2)return null;
+      const [tick,id]=item;
+      if(!Number.isInteger(tick)||tick<=previous||tick>=900||!Number.isInteger(id)||id<0||id>3)return null;
+      previous=tick;
     }
-  }catch{}
+    return {n,s,a};
+  }catch{return null}
 }
+shared=readMatch();
+if(shared)names=shared.n.slice();
+$('name').addEventListener('input',e=>{
+  if(!e.isComposing&&Array.from(e.target.value).length>6)e.target.value=clean(e.target.value);
+});
 function updateSound(){
   $('sound').innerHTML=icon('M3 9H7L13 4V20L7 15H3Z '+(soundOn?'M16 8Q20 12 16 16 M19 5Q26 12 19 19':'M17 10L22 15M22 10L17 15'));
   $('sound').setAttribute('aria-label',soundOn?'关闭音效':'打开音效')
@@ -641,11 +724,19 @@ function home(){
   setText('hint',shared?'收到一场海鸥争夺赛，猜猜谁能吃到薯条？':'点名字换成群友，15 秒后谁叼着薯条谁赢！');
   setText('playText',shared?'看回放':'开抢！');updateNames();layout()
 }
+let lastPrompt='';
+function remainingGap(){
+  return match.a.length?Math.max(0,match.a.at(-1)[0]+BOOST_GAP-sim.tick):0;
+}
 function syncKeys(){
   const left=3-match.a.length;
-  if(mode==='replay')setText('instruction','比赛回放');
-  else setText('instruction',left?'点名字帮它冲刺！还剩 '+left+' 次':'冲刺用完了，接下来全靠它们自己！');
-  keys.forEach(el=>el.disabled=left<=0);
+  const gap=remainingGap();
+  const prompt=mode==='replay'?'比赛回放':!left?'冲刺用完了，接下来全靠它们自己！':
+    gap?(Math.ceil(gap/6)/10).toFixed(1)+' 秒后可冲刺 · 剩 '+left+' 次':'点名字帮它冲刺！还剩 '+left+' 次';
+  if(lastPrompt===prompt)return;
+  lastPrompt=prompt;
+  setText('instruction',prompt);
+  keys.forEach(el=>el.disabled=left<=0||gap>0);
 }
 function start(clip){
   cancelMovie();
@@ -658,7 +749,7 @@ function start(clip){
   setText('live','谁能抢到第一口？');$('clock').style.color='white';setText('clock','15.0');syncKeys();chirp(500);chirp(720,.14,.09);layout();
 }
 function boost(i){
-  if(mode!=='play'||isBusy()||match.a.length>=3||match.a.some(([f])=>sim.tick-f<12))return;
+  if(mode!=='play'||isBusy()||match.a.length>=3||remainingGap())return;
   match.a.push([sim.tick,i]);syncKeys()
 }
 $('start').onclick=()=>start(shared);
@@ -686,7 +777,8 @@ function finish(){
   setText('clock','0.0');
   mode='done';paintReport($('report'),sim,names,lastTick,previousOwner);
   $('report').setAttribute('aria-label',names[sim.owner]+' 赢得最后一根薯条！'+sim.birds.map((b,i)=>names[i]+'持有'+(b.hold/60).toFixed(1)+'秒，抢断'+b.steals+'次').join('。'));
-  hide('notice');$('result').showModal();
+  hide('notice');hide('manual');hide('link',!['https:','http:'].includes(location.protocol));
+  $('result').showModal();
   [490,620,740,980].forEach((f,i)=>chirp(f,.2,.105*i))
 }
 function saveBlob(blob,name,notice){
@@ -694,6 +786,19 @@ function saveBlob(blob,name,notice){
   setText('notice',notice);hide('notice',false)
 }
 $('save').onclick=()=>$('report').toBlob(b=>{if(b)saveBlob(b,'海鸥战报-'+match.s+'.png','已生成战报图，可在浏览器下载记录中查看。')});
+$('link').onclick=async()=>{
+  const bytes=new TextEncoder().encode(JSON.stringify(match));
+  const encoded=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  const url=new URL('./',location.href).href+'#m='+encoded;
+  try{
+    await navigator.clipboard.writeText(url);
+    hide('manual');setText('notice','已复制回放链接，打开链接可看到四个昵称。');
+  }catch{
+    const input=$('manual');input.value=url;input.hidden=false;input.focus();input.select();
+    setText('notice','请手动复制上方链接。收到链接的人可看到昵称。');
+  }
+  hide('notice',false)
+};
 $('share').onclick=()=>{
   const payload=encodeURIComponent(JSON.stringify(match));
   const html=pristine.replace(/<meta name="match" content="[^"]*">/,'<meta name="match" content="'+payload+'">');
@@ -715,9 +820,15 @@ function layout(){
   scale=idle?Math.min(h/680,w/520,1.78):Math.min(h/885,w/770,1.32);
   playW=idle?Math.min(w*.94,h*1.23):Math.min(w*.87,h*1.21);
   playY=h*(idle?.596:.552);playH=h*(idle?.46:.54);
+  if(w>h&&h<=540){
+    playW=Math.min(w*.94,h*1.82);
+    playY=h*(idle?.596:.516);
+    playH=h*(idle?.56:.49);
+    scale=Math.min(scale,idle?h/729:h/920);
+  }
   if(idle)tags.forEach((btn,i)=>{
     const [x,y]=point(i),pad=btn.offsetWidth*.5+5;
-    btn.style.left=Math.max(pad,Math.min(w-pad,x))+'px';btn.style.top=(y-scale*47-13)+'px'
+    btn.style.left=Math.max(pad,Math.min(w-pad,x))+'px';btn.style.top=(y-scale*47-(h<=540?9:13))+'px'
   });
   render()
 }
@@ -756,18 +867,51 @@ function drawScene(ctx,sim,w,h,scale,playY,now,mode,lastTick,point,names,film=fa
     at(ctx,x,y-(idle?0:Math.abs(Math.sin(ang))*3*u),u,0,()=>{
       ctx.scale(dir,1);drawGull(ctx,i,ang,!idle,has)
     });
-    if(!idle)cards.push({x,y:y-52*u,id:i,has})
+    if(!idle)cards.push({x,y,id:i,has})
   });
   if(!idle){
     const size=film?23:Math.round(Math.max(12,Math.min(20,18*u)));
     ctx.font='900 '+size+'px '+FONT;ctx.textBaseline='middle';ctx.textAlign='center';
-    const placed=[];
+    // Prefer the space directly above a bird. If the flock bunches up, keep
+    // the name clear of the other birds and connect it to its owner.
+    const placed=[], th=size+8;
+    const short=w>h&&h<=540, top=film?394:h*(short?.224:.243), bottom=film?1016:h*(short?.775:.811);
     for(const card of cards.reverse()){
-      const {id,has}=card,th=size+8,tw=Math.max(46,Math.min(ctx.measureText(names[id]).width+16,w*.217));
-      const x=Math.max(4+tw/2,Math.min(w-4-tw/2,card.x));let y=card.y-th/2;
-      for(let k=0;k<4;k++){
-        if(!placed.some(p=>Math.abs(p.x-x)<(tw+p.tw)/2+2&&Math.abs(p.y-y)<th+2))break;
-        y-=th+2
+      const {id,has}=card,tw=Math.max(46,Math.min(ctx.measureText(names[id]).width+16,w*.25));
+      const up=52*u+th/2, side=55*u+tw/2;
+      let x,y,score=Infinity;
+      function trySpot(dx,dy,cost){
+        const a=Math.max(5+tw/2,Math.min(w-5-tw/2,card.x+dx));
+        const b=Math.max(top+th/2,Math.min(bottom-th/2,card.y+dy));
+        for(const p of placed){
+          if(Math.abs(p.x-a)<(tw+p.tw)/2+3&&Math.abs(p.y-b)<th+3)return;
+        }
+        for(const bird of cards){
+          if(Math.abs(bird.x-a)<tw/2+48*u&&Math.abs(bird.y-b)<th/2+45*u)cost+=1000;
+        }
+        cost+=Math.hypot(a-card.x,b-card.y);
+        if(cost<score){x=a;y=b;score=cost}
+      }
+      trySpot(0,-up,0);
+      if(score>=1000){
+        for(const s of [-1,1]){
+          trySpot(s*tw*.52,-up,2);trySpot(s*side,0,5);
+          trySpot(s*side,-up,6);trySpot(s*side,up,8);
+        }
+        trySpot(0,up,6);
+        for(let k=1;k<=3&&score>=1000;k++){
+          for(const sign of [-1,1]){
+            const offset=sign*(up+k*(th+3));
+            trySpot(0,offset,12);
+            trySpot(-side,offset,15);trySpot(side,offset,15);
+          }
+        }
+      }
+      if(!Number.isFinite(x)){x=card.x;y=card.y-up}
+      if(Math.abs(x-card.x)>6||Math.abs(y-card.y+up)>5){
+        ctx.save();ctx.globalCompositeOperation='destination-over';
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(card.x,card.y);
+        ctx.lineWidth=2;ctx.strokeStyle=colors[id];ctx.stroke();ctx.restore();
       }
       placed.push({x,y,tw});
       box(ctx,x-tw/2,y-th/2,tw,th,th/2,has?'#ffdc32':'#fffdf7',2,has?INK:colors[id]);ctx.fillStyle=INK;ctx.fillText(names[id],x,y,tw-8);
@@ -776,12 +920,13 @@ function drawScene(ctx,sim,w,h,scale,playY,now,mode,lastTick,point,names,film=fa
   }
 }
 function frame(t){
-  const dt=stamp?Math.min(100,t-stamp):0;stamp=t;now=t;
+  const dt=stamp?Math.max(0,t-stamp):0;stamp=t;now=t;
   if(!isBusy()&&!document.hidden){
     if(mode==='play'||mode==='replay'){
       debt+=dt*60;
-      while(debt>=1000&&sim.tick<900){advance();debt-=1000}
-      setText('clock',((900-sim.tick)/60).toFixed(1));if(sim.tick>=720)$('clock').style.color='#ffda47';
+      while(debt>=1000-1e-6&&sim.tick<900){advance(debt>6000);debt-=1000}
+      syncKeys();
+      setText('clock',clockText(sim.tick));if(sim.tick>=720)$('clock').style.color='#ffda47';
       render();if(sim.tick===900)finish()
     }else if(mode==='start'&&!reduce&&t-lastFrame>45){render();lastFrame=t}
   }
@@ -792,7 +937,7 @@ window.addEventListener('resize',layout);
 drawLogo();home();requestAnimationFrame(frame);
 document.fonts.ready.then(()=>{drawLogo();layout()});
 // Render the match from its seed and inputs, independently of the visible playfield.
-const supportedMovies=['video/mp4;codecs=avc1.42e01f,mp4a.40.2','video/mp4;codecs=avc1.42e01f','video/webm;codecs=vp8,opus','video/webm;codecs=vp8'];
+const supportedMovies=['video/mp4;codecs=avc1.42e01f,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4;codecs=avc1.42e01f','video/webm;codecs=vp8'];
 const movieType=window.MediaRecorder && HTMLCanvasElement.prototype.captureStream && supportedMovies.find(t=>MediaRecorder.isTypeSupported(t));
 let recording=null, videoFile=null;
 if(movieType)hide('movie',false);
@@ -848,7 +993,7 @@ $('movie').onclick=()=>{
     c.drawImage($('logo'),75,46,570,114);
     const line=intro?'猜猜谁能吃到最后一口？':prev<0?'开抢！':'「'+n[prev]+'」叼走了薯条！';
     text(line,360,223,42,668,INK,'#fff',7);
-    const time=((900-target)/60).toFixed(1);
+    const time=clockText(target);
     box(c,245,289,230,88,34,INK);
     text(time+' 秒',360,330,48,198,target>719?'#ffda49':'#fff');
     drawScene(g,replay,w,h,1.1,718,t,'play',turnAt,point,n,true);c.drawImage(fg,0,0);
@@ -885,7 +1030,11 @@ $('movie').onclick=()=>{
   try{
     draw(0);stream=out.captureStream(30);
     if(movieType.includes(',')&&window.AudioContext){
-      audioCtx=new AudioContext();audioCtx.resume();audioOut=audioCtx.createMediaStreamDestination();stream.addTrack(audioOut.stream.getAudioTracks()[0]);
+      audioCtx=new AudioContext();audioCtx.resume();audioOut=audioCtx.createMediaStreamDestination();
+      // Keep silent sections on the audio timeline between short, disconnected chirps.
+      const bed=audioCtx.createConstantSource();bed.offset.value=0.00001;
+      bed.connect(audioOut);bed.start();
+      stream.addTrack(audioOut.stream.getAudioTracks()[0]);
     }
     recorder=new MediaRecorder(stream,{mimeType:movieType,videoBitsPerSecond:4000000});
     recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
@@ -897,7 +1046,19 @@ $('movie').onclick=()=>{
       setText('movie','下载视频');setText('notice','录好了！点「下载视频」保存到本机。')
     };
     recording={cancel};hide('notice',false);setText('movie','取消录制');
-    recorder.start();raf=requestAnimationFrame(next);
+    // Some devices take several hundred milliseconds to start the audio clock.
+    // Start both tracks together so the intro doesn't shorten the sound track.
+    const waitingSince=performance.now();
+    function beginRecording(t){
+      if(audioCtx&&audioCtx.currentTime===0){
+        if(t-waitingSince>4000){failed();return}
+        raf=requestAnimationFrame(beginRecording);return;
+      }
+      try{recorder.start();next(t)}catch{failed()}
+    }
+    setText('notice','正在准备录制，请保持网页在前台。');
+    raf=requestAnimationFrame(beginRecording);
   }catch{failed()}
 };
+function clockText(tick){return (Math.ceil((900-tick)/6)/10).toFixed(1)}
 </script></body></html>

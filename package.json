@@ -1,0 +1,22 @@
+{
+  "name": "last-fry",
+  "private": true,
+  "description": "最后一根薯条 · 自动评测",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node eval/run.mjs",
+    "test:quick": "node eval/run.mjs --quick",
+    "test:baseline": "node eval/run.mjs --baseline",
+    "test:sim": "node eval/simulation.mjs",
+    "test:play": "node eval/play.mjs",
+    "test:layout": "node eval/layout.mjs",
+    "test:labels": "node eval/labels.mjs",
+    "test:media": "node eval/media.mjs",
+    "sync:replay": "node eval/sync-replay.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

@@ -1,0 +1,684 @@
+{
+  "baseline": {
+    "version": "a9d9f9023b4400e1fc6a4d6ea18eb74ede5b14a7",
+    "htmlSha256": "000e2a8398121ad4dea577fe35f6852f1af751de661b01ac34f7cc147a8b6787",
+    "mode": "full",
+    "node": "v22.17.1",
+    "platform": "win32",
+    "results": {
+      "simulation": false,
+      "play": false,
+      "layout": false,
+      "labels": false,
+      "media": false
+    },
+    "pass": false,
+    "browser": "152.0.7977.42",
+    "simulation": {
+      "passed": false,
+      "checks": {
+        "fairWins": true,
+        "fairFirsts": true,
+        "rhythm": true,
+        "lateDrama": true,
+        "usefulMid": true,
+        "usefulLate": true,
+        "burstLimited": false,
+        "spacedPlayable": true,
+        "demoReplay": true,
+        "legacyReplay": true
+      },
+      "engineSha256": "1434c797183af8a94bb795cb38078a09d3e1cd65b5e4663c9f4641c41c7e3554",
+      "seedPlan": "i=1..games, seed=Math.imul(i,0x9e3779b9)>>>0, first pairs target=i%4",
+      "games": 2048,
+      "wins": [
+        530,
+        486,
+        497,
+        535
+      ],
+      "winPct": [
+        25.88,
+        23.73,
+        24.27,
+        26.12
+      ],
+      "firsts": [
+        515,
+        513,
+        494,
+        526
+      ],
+      "firstPct": [
+        25.15,
+        25.05,
+        24.12,
+        25.68
+      ],
+      "pace": {
+        "stealsHistogram": {
+          "8": 18,
+          "9": 472,
+          "10": 1277,
+          "11": 278,
+          "12": 3
+        },
+        "meanSteals": 9.891,
+        "within7to13Pct": 100,
+        "lastSecondChangePct": 79.93,
+        "slowestFirstTick": 69
+      },
+      "pairs": 512,
+      "gapFrames": 12,
+      "effects": {
+        "mid": {
+          "attempts": [
+            420
+          ],
+          "accepted": [
+            420
+          ],
+          "measure": "owner450",
+          "base": 137,
+          "boosted": 380,
+          "gains": 243,
+          "losses": 0,
+          "basePct": 26.76,
+          "boostedPct": 74.22,
+          "liftPp": 47.46
+        },
+        "late": {
+          "attempts": [
+            858
+          ],
+          "accepted": [
+            858
+          ],
+          "measure": "winner",
+          "base": 128,
+          "boosted": 395,
+          "gains": 267,
+          "losses": 0,
+          "basePct": 25,
+          "boostedPct": 77.15,
+          "liftPp": 52.15
+        },
+        "burst": {
+          "attempts": [
+            840,
+            868,
+            894
+          ],
+          "accepted": [
+            840,
+            868,
+            894
+          ],
+          "measure": "winner",
+          "base": 128,
+          "boosted": 485,
+          "gains": 357,
+          "losses": 0,
+          "basePct": 25,
+          "boostedPct": 94.73,
+          "liftPp": 69.73
+        },
+        "spaced": {
+          "attempts": [
+            678,
+            768,
+            858
+          ],
+          "accepted": [
+            678,
+            768,
+            858
+          ],
+          "measure": "winner",
+          "base": 128,
+          "boosted": 399,
+          "gains": 286,
+          "losses": 15,
+          "basePct": 25,
+          "boostedPct": 77.93,
+          "liftPp": 52.93
+        }
+      },
+      "perFrameInvariants": true,
+      "deterministicReplayPairs": 5,
+      "demo": {
+        "winner": 1,
+        "first": 2,
+        "firstTick": 60,
+        "lastTick": 894,
+        "owner450": 2,
+        "hold": [
+          202,
+          129,
+          297,
+          213
+        ],
+        "steals": [
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "legacy": {
+        "winner": 3,
+        "first": 0,
+        "firstTick": 61,
+        "lastTick": 893,
+        "owner450": 0,
+        "hold": [
+          211,
+          189,
+          129,
+          311
+        ],
+        "steals": [
+          2,
+          3,
+          2,
+          4
+        ]
+      }
+    },
+    "play": {
+      "sample-golden": true,
+      "timing-at-8-20-60-fps": false,
+      "no-early-zero": false,
+      "help-pauses-match-and-input": true,
+      "cooldown-edge-and-three-boost-limit": false,
+      "six-unicode-characters": false,
+      "download-reopen-reset": true,
+      "share-link-roundtrip": false,
+      "clipboard-fallback": false,
+      "invalid-replay-falls-back": false,
+      "old-rapid-input-replay": true,
+      "game-without-mediarecorder": true
+    },
+    "layout": {
+      "viewports": [
+        "320x568",
+        "360x640",
+        "390x844",
+        "568x320",
+        "667x375",
+        "844x390",
+        "768x1024",
+        "1024x768",
+        "1366x768"
+      ],
+      "states": 108,
+      "passed": 64,
+      "failedByPhase": {
+        "start": 12,
+        "play": 20,
+        "result": 12
+      }
+    },
+    "labels": {
+      "suite": "labels",
+      "stride": 15,
+      "maxOcclusionRate": 0.01,
+      "samples": [
+        {
+          "viewport": "320x568",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 87,
+          "overlaps": 0,
+          "outside": 0,
+          "firstOcclusion": 60
+        },
+        {
+          "viewport": "320x568",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 90,
+          "overlaps": 0,
+          "outside": 0,
+          "firstOcclusion": 60
+        },
+        {
+          "viewport": "568x320",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 58,
+          "overlaps": 0,
+          "outside": 0,
+          "firstOcclusion": 45
+        },
+        {
+          "viewport": "568x320",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 48,
+          "overlaps": 0,
+          "outside": 0,
+          "firstOcclusion": 45
+        },
+        {
+          "viewport": "390x844",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 34,
+          "overlaps": 0,
+          "outside": 0,
+          "firstOcclusion": 60
+        },
+        {
+          "viewport": "390x844",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 36,
+          "overlaps": 0,
+          "outside": 0,
+          "firstOcclusion": 60
+        },
+        {
+          "viewport": "1366x768",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 16,
+          "overlaps": 0,
+          "outside": 0,
+          "firstOcclusion": 45
+        },
+        {
+          "viewport": "1366x768",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 14,
+          "overlaps": 0,
+          "outside": 0,
+          "firstOcclusion": 60
+        }
+      ],
+      "frames": 480,
+      "labels": 1920,
+      "occluded": 383,
+      "overlaps": 0,
+      "outside": 0,
+      "occlusionRate": 0.19947916666666668,
+      "pass": false
+    },
+    "media": {
+      "suite": "media",
+      "ok": false,
+      "seed": 2704,
+      "png": {
+        "width": 900,
+        "height": 1040,
+        "bytes": 219063,
+        "winnerIndex": 1,
+        "rows": 4,
+        "heldSeconds": 14
+      },
+      "cancelled": true,
+      "video": {
+        "format": "mp4",
+        "mime": "video/mp4;codecs=avc1.42001f,mp4a.40.2",
+        "bytes": 9175847,
+        "width": 720,
+        "height": 1280,
+        "seconds": 20.005,
+        "decodedFrames": 563,
+        "audioChannels": 2,
+        "audioPeak": 0.15,
+        "audioSeconds": 2.773,
+        "introPeak": 0.1499,
+        "finishPeak": 0,
+        "reportMeanError": 2.09,
+        "winnerMeanError": 1.88
+      },
+      "error": "Audio timeline does not span the recording"
+    }
+  },
+  "current": {
+    "version": "working tree",
+    "htmlSha256": "3b5f7d833263c3aba8cba20e56cd9cf29ef289daf4ca5d441e3580bf66bbb3c1",
+    "mode": "full",
+    "node": "v22.17.1",
+    "platform": "win32",
+    "results": {
+      "sync-replay": true,
+      "simulation": true,
+      "play": true,
+      "layout": true,
+      "labels": true,
+      "media": true
+    },
+    "pass": true,
+    "browser": "152.0.7977.42",
+    "simulation": {
+      "passed": true,
+      "checks": {
+        "fairWins": true,
+        "fairFirsts": true,
+        "rhythm": true,
+        "lateDrama": true,
+        "usefulMid": true,
+        "usefulLate": true,
+        "burstLimited": true,
+        "spacedPlayable": true,
+        "demoReplay": true,
+        "legacyReplay": true
+      },
+      "engineSha256": "1434c797183af8a94bb795cb38078a09d3e1cd65b5e4663c9f4641c41c7e3554",
+      "seedPlan": "i=1..games, seed=Math.imul(i,0x9e3779b9)>>>0, first pairs target=i%4",
+      "games": 2048,
+      "wins": [
+        530,
+        486,
+        497,
+        535
+      ],
+      "winPct": [
+        25.88,
+        23.73,
+        24.27,
+        26.12
+      ],
+      "firsts": [
+        515,
+        513,
+        494,
+        526
+      ],
+      "firstPct": [
+        25.15,
+        25.05,
+        24.12,
+        25.68
+      ],
+      "pace": {
+        "stealsHistogram": {
+          "8": 18,
+          "9": 472,
+          "10": 1277,
+          "11": 278,
+          "12": 3
+        },
+        "meanSteals": 9.891,
+        "within7to13Pct": 100,
+        "lastSecondChangePct": 79.93,
+        "slowestFirstTick": 69
+      },
+      "pairs": 512,
+      "gapFrames": 90,
+      "effects": {
+        "mid": {
+          "attempts": [
+            420
+          ],
+          "accepted": [
+            420
+          ],
+          "measure": "owner450",
+          "base": 137,
+          "boosted": 380,
+          "gains": 243,
+          "losses": 0,
+          "basePct": 26.76,
+          "boostedPct": 74.22,
+          "liftPp": 47.46
+        },
+        "late": {
+          "attempts": [
+            858
+          ],
+          "accepted": [
+            858
+          ],
+          "measure": "winner",
+          "base": 128,
+          "boosted": 395,
+          "gains": 267,
+          "losses": 0,
+          "basePct": 25,
+          "boostedPct": 77.15,
+          "liftPp": 52.15
+        },
+        "burst": {
+          "attempts": [
+            840,
+            868,
+            894
+          ],
+          "accepted": [
+            840
+          ],
+          "measure": "winner",
+          "base": 128,
+          "boosted": 383,
+          "gains": 255,
+          "losses": 0,
+          "basePct": 25,
+          "boostedPct": 74.8,
+          "liftPp": 49.8
+        },
+        "spaced": {
+          "attempts": [
+            678,
+            768,
+            858
+          ],
+          "accepted": [
+            678,
+            768,
+            858
+          ],
+          "measure": "winner",
+          "base": 128,
+          "boosted": 399,
+          "gains": 286,
+          "losses": 15,
+          "basePct": 25,
+          "boostedPct": 77.93,
+          "liftPp": 52.93
+        }
+      },
+      "perFrameInvariants": true,
+      "deterministicReplayPairs": 5,
+      "demo": {
+        "winner": 1,
+        "first": 2,
+        "firstTick": 60,
+        "lastTick": 894,
+        "owner450": 2,
+        "hold": [
+          202,
+          129,
+          297,
+          213
+        ],
+        "steals": [
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "legacy": {
+        "winner": 3,
+        "first": 0,
+        "firstTick": 61,
+        "lastTick": 893,
+        "owner450": 0,
+        "hold": [
+          211,
+          189,
+          129,
+          311
+        ],
+        "steals": [
+          2,
+          3,
+          2,
+          4
+        ]
+      }
+    },
+    "play": {
+      "sample-golden": true,
+      "timing-at-8-20-60-fps": true,
+      "no-early-zero": true,
+      "help-pauses-match-and-input": true,
+      "cooldown-edge-and-three-boost-limit": true,
+      "six-unicode-characters": true,
+      "download-reopen-reset": true,
+      "share-link-roundtrip": true,
+      "clipboard-fallback": true,
+      "invalid-replay-falls-back": true,
+      "old-rapid-input-replay": true,
+      "game-without-mediarecorder": true
+    },
+    "layout": {
+      "viewports": [
+        "320x568",
+        "360x640",
+        "390x844",
+        "568x320",
+        "667x375",
+        "844x390",
+        "768x1024",
+        "1024x768",
+        "1366x768"
+      ],
+      "states": 108,
+      "passed": 108,
+      "failedByPhase": {
+        "start": 0,
+        "play": 0,
+        "result": 0
+      }
+    },
+    "labels": {
+      "suite": "labels",
+      "stride": 15,
+      "maxOcclusionRate": 0.01,
+      "samples": [
+        {
+          "viewport": "320x568",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "320x568",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "568x320",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "568x320",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "390x844",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "390x844",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "1366x768",
+          "seed": 2704,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        },
+        {
+          "viewport": "1366x768",
+          "seed": 10937,
+          "frames": 60,
+          "labels": 240,
+          "occluded": 0,
+          "overlaps": 0,
+          "outside": 0
+        }
+      ],
+      "frames": 480,
+      "labels": 1920,
+      "occluded": 0,
+      "overlaps": 0,
+      "outside": 0,
+      "occlusionRate": 0,
+      "pass": true
+    },
+    "media": {
+      "suite": "media",
+      "ok": true,
+      "seed": 2704,
+      "png": {
+        "width": 900,
+        "height": 1040,
+        "bytes": 219063,
+        "winnerIndex": 1,
+        "rows": 4,
+        "heldSeconds": 14
+      },
+      "cancelled": true,
+      "video": {
+        "format": "mp4",
+        "mime": "video/mp4;codecs=avc1.42001f,mp4a.40.2",
+        "bytes": 9389006,
+        "width": 720,
+        "height": 1280,
+        "seconds": 19.999,
+        "decodedFrames": 560,
+        "audioChannels": 2,
+        "audioPeak": 0.1497,
+        "audioSeconds": 19.946,
+        "introPeak": 0,
+        "finishPeak": 0.1492,
+        "reportMeanError": 3.12,
+        "winnerMeanError": 3.65
+      }
+    }
+  }
+}
