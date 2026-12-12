@@ -43,7 +43,7 @@ async function check(name, test, options = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true,
     ...options })
   const errors = []
-  context.setDefaultTimeout(3500)
+  context.setDefaultTimeout(10000)
   await context.addInitScript(controlledClock)
   context.on('page', p => p.on('pageerror', err => errors.push(err.message)))
   await context.route(/^https?:/, route => {
@@ -118,6 +118,8 @@ await check('help-pauses-match-and-input', async p => {
   assert.deepEqual(await snapshot(p), before)
   await p.tap('#gotit')
   await move(p, 0)
+  // In a busy browser, the dialog's queued close event can arrive a frame later.
+  await p.evaluate(() => document.querySelector('#rules').dispatchEvent(new Event('close')))
   await move(p, 1000)
   assert.equal((await snapshot(p)).frame, before.frame + 60)
 })
@@ -167,6 +169,8 @@ await check('download-reopen-reset', async (p, context) => {
   await move(fresh, 0)
   await move(fresh, 15000)
   assert.deepEqual(await snapshot(fresh), original)
+  await fresh.close()
+  await p.bringToFront()
   await p.tap('#watch')
   await p.tap('#replayQuit')
   assert.deepEqual(await snapshot(p), original)

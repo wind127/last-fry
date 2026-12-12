@@ -7,10 +7,11 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const { values } = parseArgs({ options: {
-  html: { type: 'string' }, out: { type: 'string' }, 'video-out': { type: 'string' }
+  html: { type: 'string' }, out: { type: 'string' }, 'video-out': { type: 'string' }, party: { type: 'boolean' }
 } });
 const source = values.html ? pathToFileURL(resolve(values.html)) : new URL('../index.html', import.meta.url);
-const result = { suite: 'media', ok: false, seed: 2704 };
+const party = !!values.party;
+const result = { suite: party ? 'party-media' : 'media', ok: false, seed: 2704 };
 let browser;
 try {
   browser = await launchBrowser();
@@ -19,16 +20,19 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   page.on('download', d => downloads.push(d));
   await page.route(/^https?:/, route => route.abort());
-  await page.addInitScript(seed => {
-    // Repeat the published match, including its last-second steal.
+  await page.addInitScript(({ seed, party }) => {
+    // Both fixtures end with a last-second steal.
     const random = crypto.getRandomValues.bind(crypto);
     crypto.getRandomValues = a => a instanceof Uint32Array && a.length === 1 ? a.fill(seed) : random(a);
     // Observe the actual canvas text and encoder, without substituting a fake recorder.
     window.reportWords = [];
+    window.movieWords = new Set();
     window.recorders = [];
     const fill = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (...args) {
       if (this.canvas.id === 'report') window.reportWords.push(String(args[0]));
+      if (party && !this.canvas.id && this.canvas.width === 720 && this.canvas.height === 1280)
+        window.movieWords.add(String(args[0]));
       return fill.apply(this, args);
     };
     if (window.MediaRecorder) {
@@ -38,13 +42,34 @@ try {
         return start.apply(this, args);
       };
     }
-  }, result.seed);
+  }, { seed: result.seed, party });
   await page.goto(source.href);
+  if (party) {
+    assert(await page.locator('#setup').isVisible(), 'Page does not support party mode');
+    await page.click('#setup');
+    await page.locator('#themes button').nth(1).click();
+    await page.fill('#custom', '周五奶茶局');
+    await page.selectOption('#count', '12');
+    await page.locator('.member').evaluateAll(rows => rows.forEach((row,i) => {
+      const role = row.querySelector('select');
+      role.value = i % 4;
+      role.dispatchEvent(new Event('change'));
+    }));
+    await page.click('#applyParty');
+  }
   const names = await page.locator('#labels .tag span').allTextContents();
-  assert.equal(names.length, 4);
+  assert.equal(names.length, party ? 12 : 4);
+  assert.equal(new Set(names).size, names.length);
   await page.click('#start');
   await page.locator('#result[open]').waitFor({ timeout: 45000 });
   assert(await page.locator('#movie').isVisible(), 'This browser does not offer video export');
+  if (party) {
+    result.party = await page.evaluate(() => ({
+      title: match.t, theme: match.g, styles: match.p, lastTick, winner: sim.owner
+    }));
+    assert.deepEqual(result.party, { title:'周五奶茶局', theme:1,
+      styles:names.map((_,i)=>i%4), lastTick:881, winner:11 });
+  }
 
   // Reopen the actual downloads. Playwright owns temporary files and cleans them on close.
   await page.evaluate(() => {
@@ -62,21 +87,28 @@ try {
   }
 
   await download('#save', /\.png$/);
-  result.png = await page.evaluate(async names => {
+  result.png = await page.evaluate(async ({names,party}) => {
     const file = document.querySelector('#assetCheck').files[0];
     const img = await createImageBitmap(file);
     const report = document.querySelector('#report');
     const label = report.getAttribute('aria-label');
     const winner = names.find(n => label.startsWith(n + ' 赢得'));
     const words = window.reportWords;
-    const rows = words.slice(-12);
-    const stats = names.map(n => {
+    // Compact reports have a second header between the two sets of six rows.
+    const rows = party ? words.slice(words.indexOf('抢断')+1).filter(w =>
+      names.includes(w) || /^\d+(?:\.\d+)?[秒次]$/.test(w)) : words.slice(-12);
+    if (rows.length !== 3*names.length) throw Error('Wrong number of score cells');
+    const stats = names.map((n,i) => {
       const row = rows.indexOf(n);
       if (row < 0 || row % 3 || !label.includes(n + '持有' + rows[row+1].replace(' ', '') + '，抢断' + rows[row+2].replace(' ', '')))
         throw Error('Incomplete or inconsistent score row');
+      if (party && (rows[row+1] !== (sim.birds[i].hold/60).toFixed(1)+'秒' ||
+          rows[row+2] !== sim.birds[i].steals+'次')) throw Error('Score differs from simulation');
       return parseFloat(rows[row+1]);
     });
-    if (!winner || rows[0] !== winner || !words.includes('本局赢家') || words[words.indexOf('本局赢家') + 1] !== winner)
+    const badge = party ? '奶茶我请' : '本局赢家';
+    if (party && !words.includes('周五奶茶局')) throw Error('Missing custom title');
+    if (!winner || rows[0] !== winner || !words.includes(badge) || words[words.indexOf(badge) + 1] !== winner)
       throw Error('Report winner does not match the score table');
     const canvas = new OffscreenCanvas(img.width, img.height);
     const ctx = canvas.getContext('2d');
@@ -86,10 +118,10 @@ try {
     if (!pixels.every((v, i) => v === expected[i])) throw Error('Downloaded PNG differs from the result');
     return { width: img.width, height: img.height, bytes: file.size, winnerIndex: names.indexOf(winner),
       rows: stats.length, heldSeconds: +stats.reduce((a,b) => a+b).toFixed(1) };
-  }, names);
+  }, {names,party});
   assert.deepEqual([result.png.width, result.png.height], [900, 1040]);
   assert(result.png.heldSeconds > 10 && result.png.heldSeconds <= 15.2);
-  assert.equal(result.png.winnerIndex, 1, 'Unexpected winner for sample 2704');
+  assert.equal(result.png.winnerIndex, party ? 11 : 1, 'Unexpected winner for sample 2704');
 
   const movie = page.locator('#movie');
   await movie.click();
@@ -100,11 +132,19 @@ try {
     && window.recorders[0].stream.getTracks().every(t => t.readyState === 'ended'));
   assert.equal(downloads.length, 1, 'Cancellation unexpectedly triggered a download');
   result.cancelled = true;
+  if (party) await page.evaluate(() => window.movieWords.clear());
   await movie.click();
-  await page.locator('#movie', { hasText: '下载' }).waitFor({ timeout: 45000 });
+  await page.waitForFunction(() => document.querySelector('#movie').textContent !== '取消录制',
+    undefined, { timeout: 45000 });
+  assert.match(await movie.innerText(), /下载/, await page.innerText('#notice'));
   const ext = await download('#movie', /\.(mp4|webm)$/);
   assert.equal(downloads.length, 2);
-  result.video = await page.evaluate(async ext => {
+  result.video = await page.evaluate(async ({ext,party}) => {
+    if (party) {
+      const expected = ['周五奶茶局', '累计持有时间', ...names.map((_,i)=>String(i+1)),
+        '「'+names[11]+'」叼走了薯条！'];
+      for (const word of expected) if (!window.movieWords.has(word)) throw Error('Missing movie text: '+word);
+    }
     const file = document.querySelector('#assetCheck').files[0];
     const bytes = await file.arrayBuffer();
     const header = new TextDecoder('latin1').decode(bytes.slice(0, 65536));
@@ -147,13 +187,16 @@ try {
       seconds: +v.currentTime.toFixed(3), decodedFrames: v.getVideoPlaybackQuality().totalVideoFrames,
       audioChannels: audio.numberOfChannels, audioPeak: peak(0, 22), audioSeconds: +audio.duration.toFixed(3),
       introPeak: peak(0, 1), finishPeak: peak(16.5, 17.7),
-      reportMeanError: difference(0,0,720,832), winnerMeanError: difference(336,175,328,70) };
-  }, ext);
+      reportMeanError: difference(0,0,720,832),
+      winnerMeanError: party ? difference(300,160,365,76) : difference(336,175,328,70),
+      ...(party ? {scoresMeanError:[difference(26,410,334,352),difference(360,410,334,352)]} : {}) };
+  }, {ext,party});
   const v = result.video;
   assert.deepEqual([v.width, v.height], [720, 1280]);
   assert(v.seconds >= 19 && v.seconds <= 22 && v.decodedFrames > 60, 'Invalid video duration or frame count');
   assert(v.audioChannels >= 1 && v.audioPeak > 0.005, 'Missing or silent audio');
   assert(v.reportMeanError < 12 && v.winnerMeanError < 15, 'Video ending differs from the winner report');
+  if (party) assert(v.scoresMeanError.every(n=>n<15), 'Video score columns differ from the PNG');
   assert(Math.abs(v.audioSeconds - v.seconds) < 1, 'Audio timeline does not span the recording');
   assert(v.introPeak < 0.005 && v.finishPeak > 0.005, 'Sound effects do not match intro and victory timing');
   assert.deepEqual(errors, []);

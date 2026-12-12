@@ -26,16 +26,20 @@ const summary = {
   mode: quick ? 'quick' : 'full', node: process.version, platform: process.platform, results: {}
 }
 const suites = ['simulation', 'play', 'layout', 'labels']
+if (!baseline) suites.push('party-sim', 'party-play')
 if (!quick) suites.push('media')
+if (!quick && !baseline) suites.push('party-media')
 if (!baseline) suites.unshift('sync-replay')
 for (const suite of suites) {
   const path = join(dir, suite + '.json')
   const args = suite === 'sync-replay' ? ['--check'] : ['--html', html, '--out', path]
-  if (suite === 'simulation' && quick) args.push('--quick')
+  if ((suite === 'simulation' || suite === 'party-sim') && quick) args.push('--quick')
+  if (suite === 'party-media') args.push('--party')
   if (suite === 'media' && video) args.push('--video-out', video)
   console.log('\n▶ ' + suite)
-  const { status, error, stdout, stderr } = spawnSync(process.execPath, ['eval/'+suite+'.mjs', ...args],
-    { encoding: 'utf8', timeout: 180000, windowsHide: true })
+  const script = suite === 'party-media' ? 'media' : suite
+  const { status, error, stdout, stderr } = spawnSync(process.execPath, ['eval/'+script+'.mjs', ...args],
+    { encoding: 'utf8', timeout: 300000, windowsHide: true })
   if (error) console.error(error.message)
   if (stderr) console.error(stderr.trim())
   if (status !== 0 || suite === 'simulation') console.log(stdout.trim().slice(0, 2200))
@@ -43,6 +47,11 @@ for (const suite of suites) {
   summary.results[suite] = pass
   if (!pass) process.exitCode = 1
   console.log(pass ? 'PASS' : 'FAIL', suite, suite === 'sync-replay' ? '' : path)
+}
+if (createHash('sha256').update(readFileSync(html, 'utf8').replaceAll('\r\n','\n')).digest('hex') !== summary.htmlSha256) {
+  console.error('Game changed during evaluation. Rerun before publishing.')
+  process.exitCode = 1
+  summary.results.unchanged = false
 }
 summary.pass = Object.values(summary.results).every(Boolean)
 writeFileSync(join(dir, 'summary.json'), JSON.stringify(summary, null, 2)+'\n')

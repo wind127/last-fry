@@ -82,12 +82,15 @@ async function inspect(nicknames) {
       })
     }
   }
-  measure('start', ['#help', '#sound', '.tag', '#start'], ['#logo', '#hint'])
+  const start = ['#help', '#sound', '.tag', '#start']
+  if (select('#setup')) start.push('#setup')
+  measure('start', start, ['#logo', '#hint'])
   select('#start').click()
   measure('play', ['#help', '#sound', '.key'], ['#clock', '#live', '#instruction'])
   // Exercise the real result dialog, advancing the simulation without a 15 s wait.
   finishReplay()
   const result = ['#result .close', '#save', '#again', '#watch', '#share', '#change']
+  if (select('#duels')) result.push('#challenge', '#highlight')
   if (!select('#movie').hidden) result.push('#movie')
   if (select('#link') && !select('#link').hidden) result.push('#link')
   measure('result', result, ['#report'])

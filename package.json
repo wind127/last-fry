@@ -1,5 +1,6 @@
 {
   "name": "last-fry",
+  "version": "2.0.0",
   "private": true,
   "description": "最后一根薯条 · 自动评测",
   "engines": {
@@ -14,6 +15,7 @@
     "test:layout": "node eval/layout.mjs",
     "test:labels": "node eval/labels.mjs",
     "test:media": "node eval/media.mjs",
+    "test:party": "node eval/party-sim.mjs && node eval/party-play.mjs && node eval/media.mjs --party",
     "sync:replay": "node eval/sync-replay.mjs"
   },
   "devDependencies": {
