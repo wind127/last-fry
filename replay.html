@@ -2436,7 +2436,7 @@ function seatID(code){
 function newSession(kind,name,code){
   const id=kind==='guest'?seatID(code):randomID();
   const r={kind,id,name,code,players:new Map(),connections:new Map(),peer:null,link:null,view:null,
-    scoreQueue:null,offline:false,offset:0,status:'',seat:1,token:0};
+    scoreQueue:null,offline:false,ended:false,offset:0,status:'',seat:1,token:0};
   r.players.set(name,id);
   room=r;
   hide('inviteQR');hide('roomManual');$('qrToggle').setAttribute('aria-expanded','false');
@@ -2482,6 +2482,7 @@ function tickRoom(){
   $('addSeat').disabled=left<=0||r.view.rows.length>=12;
   if(left<=0&&r.kind!=='local'&&!r.ended){
     r.ended=true;
+    hide('reconnect');
     if(r.kind==='host')publishBoard(r);
     hide('inviteStrip')
   }
@@ -2490,7 +2491,7 @@ function renderRoom(){
   const r=room;
   if(!r?.view)return;
   const local=r.kind==='local',rows=r.view.rows;
-  hide('inviteStrip',local||remaining(r)<=0);hide('hotSeat',!local);hide('reconnect',!r.offline||local);
+  hide('inviteStrip',local||remaining(r)<=0);hide('hotSeat',!local);hide('reconnect',!r.offline||local||r.ended);
   setText('roomKind',local?'同屏接力':r.kind==='host'?'联机房 · 房主':'联机房 · 选手');
   setText('roomLeave',r.kind==='guest'?'退出房间':'结束房间');
   setText('roomCode',local?'':r.code.match(/.{4}/g).join(' '));
@@ -2563,14 +2564,24 @@ function admitConnection(r,conn){
     roomSend(conn,{type:'ack',token:msg.token})
   })
 }
+function abandonAttempt(r){
+  clearTimeout(waitTimer);clearTimeout(r.ackTimer);
+  const peer=r.peer;
+  r.attempt=null;r.link=null;r.peer=null;
+  peer?.destroy()
+}
 function disconnected(r,message){
   if(room!==r)return;
   clearTimeout(waitTimer);
   if(!r.view){
     endRoom();roomPanel('roomForm');roomNote(message);return
   }
-  if(r.ended)return;
-  r.offline=true;roomMessage(r,message);renderRoom()
+  // A failed retry must not leave the player trapped in the connecting panel.
+  if(!$('roomWait').hidden){
+    abandonAttempt(r);
+    if($('roomDialog').open)roomPanel('roomBoard')
+  }
+  r.offline=true;roomMessage(r,r.ended?'本场已截止，成绩不再更新。':message);renderRoom()
 }
 function flushScore(r){
   if(!r.scoreQueue)return;
@@ -2590,7 +2601,7 @@ function guestChannel(r,conn){
     if(room!==r||r.link!==conn||!msg)return;
     if(msg.type==='error'){
       const message=typeof msg.message==='string'?msg.message.slice(0,50):'房主未接受操作';
-      if(!r.view)return disconnected(r,message);
+      if(!r.view||!$('roomWait').hidden)return disconnected(r,message);
       r.scoreQueue=null;clearTimeout(r.ackTimer);roomMessage(r,message);return
     }
     if(msg.type==='ack'&&msg.token===r.scoreQueue?.token){
@@ -2613,17 +2624,15 @@ function guestChannel(r,conn){
   })
 }
 async function connect(r){
-  clearTimeout(waitTimer);clearTimeout(r.ackTimer);
-  const previous=r.peer;
-  r.link=null;r.peer=null;
-  if(previous)previous.destroy();
+  abandonAttempt(r);
+  const attempt=r.attempt=Symbol();
   roomPanel('roomWait');
   setText('waitText',r.kind==='host'?'正在创建联机房间…':'正在连接房主…');
   roomNote('');
   waitTimer=setTimeout(()=>disconnected(r,'连接超时，请检查房间码或改用同屏接力。'),22000);
   try{
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('last-fry-v4:'+r.code));
-    if(room!==r)return;
+    if(room!==r||r.attempt!==attempt)return;
     const host='lastfry4-'+Array.from(new Uint8Array(digest).slice(0,16),n=>n.toString(16).padStart(2,'0')).join('');
     PeerClient??=loadPeers();
     const peer=r.peer=new PeerClient(r.kind==='host'?host:'gull4-'+randomID(),{secure:true});
@@ -2640,7 +2649,7 @@ async function connect(r){
         if(conn)guestChannel(r,conn);else fail()
       }
     })
-  }catch{disconnected(r,'浏览器或网络暂不支持联机，可改用同屏接力。')}
+  }catch{if(r.attempt===attempt)disconnected(r,'浏览器或网络暂不支持联机，可改用同屏接力。')}
 }
 function submitRoom(){
   const r=room;
@@ -2669,10 +2678,18 @@ $('joinTab').onclick=()=>chooseRoom(true);
 $('localRoom').onclick=()=>roomRequest('local');
 $('connectRoom').onclick=()=>roomRequest($('codeLabel').hidden?'host':'guest');
 $('reconnect').onclick=()=>{if(room)connect(room)};
-$('cancelJoin').onclick=()=>{endRoom();roomPanel('roomForm');roomNote('')};
+function cancelConnection(){
+  if(room?.view){
+    disconnected(room,'已取消本次重连。保留原座位，截止前可再试。')
+  }else{
+    endRoom();
+    if($('roomDialog').open){roomPanel('roomForm');roomNote('')}
+  }
+}
+$('cancelJoin').onclick=cancelConnection;
 $('roomLeave').onclick=quitRoom;
 $('roomHome').onclick=()=>$('roomDialog').close();
-$('roomDialog').addEventListener('close',()=>{if(!$('roomDialog').open&&room&&(!room.view||!$('roomWait').hidden))endRoom()});
+$('roomDialog').addEventListener('close',()=>{if(!$('roomDialog').open&&room&&!$('roomWait').hidden)cancelConnection()});
 $('addSeat').onclick=()=>{
   const r=room,id=randomID(),name=$('addName').value.trim();
   if(r?.kind!=='local')return;
@@ -3154,11 +3171,26 @@ function frame(t){
 }
 document.addEventListener('visibilitychange',()=>stamp=0);
 window.addEventListener('resize',layout);
-drawLogo();home();requestAnimationFrame(frame);
-if(location.hash==='#daily')showDaily();
-if(!shared&&location.hash==='#rooms')enterRooms();
-if(!shared&&location.hash==='#album')$('album').click();
-if(!shared&&location.hash.startsWith('#r=')&&roomCodeValid(location.hash.slice(3)))enterRooms(location.hash.slice(3));
+function openShortcut(){
+  if(shared)return;
+  const hash=location.hash;
+  if(hash==='#daily')showDaily();
+  else if(hash==='#rooms')enterRooms();
+  else if(hash==='#album')$('album').click();
+  else if(hash.startsWith('#r=')&&roomCodeValid(hash.slice(3)))enterRooms(hash.slice(3))
+}
+window.addEventListener('hashchange',()=>{
+  // Follow same-tab invites only from the idle lobby. Never interrupt an active room.
+  if(room||mode!=='start'||isBusy())return;
+  const clip=readMatch();
+  if(clip||shared){
+    shared=clip;
+    names=shared?shared.n.slice():defaults.slice();
+    settings=configOf(shared||{n:names});home()
+  }
+  openShortcut()
+});
+drawLogo();home();requestAnimationFrame(frame);openShortcut();
 document.fonts.ready.then(()=>{drawLogo();layout()});
 // Render the match from its seed and inputs, independently of the visible playfield.
 const supportedMovies=['video/mp4;codecs=avc1.42e01f,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4;codecs=avc1.42e01f','video/webm;codecs=vp8'];

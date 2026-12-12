@@ -46,7 +46,11 @@ function virtualPeers(){
           this.emit('connection',this.link(from));this.send(from,'open')
         }else this.connections.get(from)?.emit(event,data)
       }
-      setTimeout(()=>this.emit('open'),10)
+      if(window.blockNextPeer){
+        const mode=window.blockNextPeer
+        window.blockNextPeer=null
+        if(mode==='fail')setTimeout(()=>this.emit('error'),10)
+      }else setTimeout(()=>this.emit('open'),10)
     }
     link(to){
       const conn=new Port((event,data)=>this.send(to,event,data))
@@ -204,10 +208,52 @@ try{
     assert.deepEqual(await board(host),final)
     result.checks.push('invalid-packets-rejected')
   }
+  if(!online){
+    // Lose the channel during a real round. The result must survive two failed attempts.
+    await guest.click('#runRoom')
+    const pending=await guest.evaluate(()=>{
+      forward(0);room.link.close();forward(8000);$('dailyBoost').click();forward(7000)
+      return {seat:room.seat,id:room.id,queue:room.scoreQueue}
+    })
+    assert.deepEqual(pending.queue.a,b.round.a)
+    await back(guest)
+    for(const attempt of ['fail','cancel','close']){
+      await guest.evaluate(reason=>window.blockNextPeer=reason,attempt)
+      await guest.click('#reconnect')
+      if(attempt==='cancel')await guest.click('#cancelJoin')
+      if(attempt==='close'){
+        await guest.click('#roomDialog .close')
+        await guest.waitForFunction(()=>!$('roomDialog').open&&room?.peer===null)
+        await guest.click('#friends')
+      }
+      await guest.waitForSelector('#reconnect')
+      assert.deepEqual(await guest.evaluate(()=>({seat:room.seat,id:room.id,queue:room.scoreQueue})),pending)
+    }
+    await guest.click('#reconnect')
+    await guest.waitForFunction(()=>room&&!room.offline&&!room.scoreQueue&&$('roomMsg').textContent.includes('房主已确认'))
+    assert.deepEqual(await board(host),final)
+    assert.deepEqual(await board(guest),final)
+    result.checks.push('retry-after-failure-preserves-pending-score')
+  }
   await host.click('#roomLeave')
   await guest.waitForSelector('#reconnect')
   assert.equal(await guest.isDisabled('#runRoom'),true)
   result.checks.push('host-departure')
+  if(!online){
+    await guest.click('#roomLeave')
+    await guest.evaluate(()=>location.hash='#album')
+    await guest.waitForSelector('#albumDialog[open]')
+    await guest.click('#albumDialog .close')
+    await guest.evaluate(code=>location.hash='#r='+code,code)
+    await guest.waitForSelector('#roomForm')
+    assert.equal(await guest.inputValue('#joinCode'),code)
+    assert.ok(await guest.evaluate(()=>room===null))
+    await guest.click('#roomDialog .close')
+    await guest.evaluate(hash=>location.hash=hash,new URL(b.share).hash)
+    await guest.waitForSelector('#takeOn')
+    assert.deepEqual(await guest.evaluate(()=>shared),b.round)
+    result.checks.push('same-tab-deep-links')
+  }
   assert.deepEqual(result.errors,[])
   result.pass=true
 }catch(err){

@@ -11,7 +11,7 @@
   },
   "run": {
     "version": "working tree",
-    "htmlSha256": "2e2a53d0fe0460f9131332c0164bc28d4750e86dc02ca2eb0fe0a6c50073f6c6",
+    "htmlSha256": "fdea8c544b6afb48265f768f01db485bea447a07b50e6e9615d792341fc1de75",
     "mode": "full",
     "node": "v22.17.1",
     "platform": "win32",
@@ -255,7 +255,7 @@
           "name": "share-link-roundtrip",
           "pass": true,
           "detail": {
-            "length": 149
+            "length": 150
           }
         },
         {
@@ -783,7 +783,7 @@
           "pass": true,
           "detail": {
             "players": 12,
-            "linkLength": 478
+            "linkLength": 481
           }
         },
         {
@@ -1042,11 +1042,13 @@
         "cross-player-replay",
         "rejoin-keeps-score",
         "invalid-packets-rejected",
-        "host-departure"
+        "retry-after-failure-preserves-pending-score",
+        "host-departure",
+        "same-tab-deep-links"
       ],
       "errors": [],
       "pass": true,
-      "sourceSha256": "2e2a53d0fe0460f9131332c0164bc28d4750e86dc02ca2eb0fe0a6c50073f6c6"
+      "sourceSha256": "fdea8c544b6afb48265f768f01db485bea447a07b50e6e9615d792341fc1de75"
     },
     "persona": {
       "supported": true,
@@ -1183,9 +1185,9 @@
           "pass": true,
           "detail": {
             "personality": "冲刺收藏家",
-            "outcome": "我就尝尝",
-            "bytes": 365777,
-            "linkLength": 150,
+            "outcome": "我在减肥",
+            "bytes": 366829,
+            "linkLength": 149,
             "replayed": true
           }
         },
@@ -1205,8 +1207,8 @@
           "pass": true,
           "detail": {
             "personality": "冲刺收藏家",
-            "outcome": "🍟海滩快递乙",
-            "bytes": 383665,
+            "outcome": "🍟海滩快递壬",
+            "bytes": 383136,
             "linkLength": 537,
             "replayed": true
           }
@@ -1227,9 +1229,9 @@
           "pass": true,
           "detail": {
             "personality": "冲刺收藏家",
-            "outcome": "你吃吧",
-            "bytes": 363277,
-            "linkLength": 149,
+            "outcome": "我不饿",
+            "bytes": 366082,
+            "linkLength": 150,
             "replayed": true
           }
         },
@@ -1249,9 +1251,9 @@
           "pass": true,
           "detail": {
             "personality": "冲刺收藏家",
-            "outcome": "🍟海滩快递甲",
-            "bytes": 382410,
-            "linkLength": 537,
+            "outcome": "🍟海滩快递丁",
+            "bytes": 382627,
+            "linkLength": 536,
             "replayed": true
           }
         },
@@ -1327,18 +1329,18 @@
       "video": {
         "format": "mp4",
         "mime": "video/mp4;codecs=avc1.42001f,mp4a.40.2",
-        "bytes": 8947855,
+        "bytes": 8267134,
         "width": 720,
         "height": 1280,
-        "seconds": 20.017,
-        "decodedFrames": 532,
+        "seconds": 19.998,
+        "decodedFrames": 491,
         "audioChannels": 2,
-        "audioPeak": 0.1491,
-        "audioSeconds": 19.968,
+        "audioPeak": 0.1496,
+        "audioSeconds": 19.946,
         "introPeak": 0,
-        "finishPeak": 0.1488,
+        "finishPeak": 0.1489,
         "reportMeanError": 3.15,
-        "winnerMeanError": 3.66
+        "winnerMeanError": 3.65
       }
     },
     "party-media": {
@@ -1377,20 +1379,20 @@
       "video": {
         "format": "mp4",
         "mime": "video/mp4;codecs=avc1.42001f,mp4a.40.2",
-        "bytes": 8755780,
+        "bytes": 8544166,
         "width": 720,
         "height": 1280,
-        "seconds": 19.997,
-        "decodedFrames": 513,
+        "seconds": 19.998,
+        "decodedFrames": 499,
         "audioChannels": 2,
-        "audioPeak": 0.1497,
-        "audioSeconds": 19.946,
+        "audioPeak": 0.1496,
+        "audioSeconds": 19.968,
         "introPeak": 0,
         "finishPeak": 0.1487,
         "reportMeanError": 3.42,
         "winnerMeanError": 4.64,
         "scoresMeanError": [
-          2.59,
+          2.58,
           2.07
         ]
       }
@@ -1420,21 +1422,21 @@
       "video": {
         "format": "mp4",
         "mime": "video/mp4;codecs=avc1.42001f,mp4a.40.2",
-        "bytes": 7671270,
+        "bytes": 9233850,
         "width": 720,
         "height": 1280,
-        "seconds": 20,
-        "decodedFrames": 448,
+        "seconds": 20.009,
+        "decodedFrames": 540,
         "audioChannels": 2,
-        "audioPeak": 0.183,
-        "audioSeconds": 19.968,
+        "audioPeak": 0.2089,
+        "audioSeconds": 19.946,
         "introPeak": 0,
-        "finishPeak": 0.1487,
-        "reportMeanError": 3.77,
+        "finishPeak": 0.1488,
+        "reportMeanError": 3.76,
         "winnerMeanError": 3.65,
         "scoreMeanError": 2.87,
-        "medalMeanError": 7.52,
-        "bonusMeanError": 2.95
+        "medalMeanError": 7.51,
+        "bonusMeanError": 2.92
       }
     }
   },
@@ -1455,6 +1457,6 @@
     ],
     "errors": [],
     "pass": true,
-    "sourceSha256": "2e2a53d0fe0460f9131332c0164bc28d4750e86dc02ca2eb0fe0a6c50073f6c6"
+    "sourceSha256": "fdea8c544b6afb48265f768f01db485bea447a07b50e6e9615d792341fc1de75"
   }
 }
