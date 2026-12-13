@@ -1,12 +1,22 @@
 # 最后一根薯条 🍟
 
-嘴上说着「我不饿」，抢起薯条比谁都快。给朋友发个房间码，15 秒、三次冲刺，看谁能把最后一根薯条叼走。
+**还剩 0.1 秒，薯条换了主人。要是你还留着一次冲刺呢？**
 
-**[开好友房](https://wind127.github.io/last-fry/#rooms) · [直接开抢](https://wind127.github.io/last-fry/) · [看收藏册](https://wind127.github.io/last-fry/#album)**
+15 秒，三次冲刺。海鸥自己追着薯条跑，你只管挑时机，点一下想帮的那只。先看「你吃吧」怎么翻盘，再点「同局挑战」，试着把冠军换成「我不饿」。
+
+**[直接开抢](https://wind127.github.io/last-fry/)** · [看 20 秒实机视频](https://wind127.github.io/last-fry/demo.mp4) · [改写压哨翻盘](https://wind127.github.io/last-fry/replay.html) · [开好友房](https://wind127.github.io/last-fry/#rooms)
+
+[![四只海鸥盯着最后一根薯条，点击开抢](preview.png)](https://wind127.github.io/last-fry/)
+
+| 今晚和谁玩 | 怎么赢 |
+| --- | --- |
+| [一桌人，2–12 只海鸥](#212-人聚会) | 把朋友的外号填进去。大家共用三次冲刺，时间到时叼着薯条的那只赢。 |
+| [各玩各的手机](#好友房) | 发房间码，大家从同一开局挑战。拿得久有分，终场还叼着再奖 120 分。 |
+| [自己刷纪录](https://wind127.github.io/last-fry/#daily) | 控制红帽「我不饿」，试试超过示例的 332 分。每天北京时间零点换题。 |
 
 **[下载 4.0.1 离线包](https://wind127.github.io/last-fry/docs/last-fry-4.0.1.zip)** · [更新说明](docs/RELEASE.md) · [文件校验值](docs/last-fry-4.0.1.sha256)
 
-解压后用浏览器打开 `index.html`。包内还有翻盘回放、405 分挑战卡和中文玩法说明。聚会和同屏接力可离线玩，跨设备联机和扫码打开在线挑战需要网络。
+解压后打开 `index.html`。包内还有翻盘回放、405 分挑战卡和中文玩法说明。聚会和同屏接力可离线玩，跨设备联机和扫码打开在线挑战需要网络。
 
 <p align="center">
   <a href="https://wind127.github.io/last-fry/#rooms"><img width="31%" src="docs/relay.png" alt="三人同屏接力的最高分榜"></a>
@@ -26,7 +36,7 @@
 
 ## 你是哪种海鸥？
 
-**[挑战「护薯镖师」的 405 分](https://wind127.github.io/last-fry/#m=eyJ2Ijo0LCJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSJdLCJzIjoyNjc0MTMxODQyLCJhIjpbWzE4MCwwXSxbNTQwLDBdLFs4NTgsMF1dfQ) · [查看可扫码的原图](docs/duel-card.png)**
+**[查看收藏册](https://wind127.github.io/last-fry/#album) · [挑战「护薯镖师」的 405 分](https://wind127.github.io/last-fry/#m=eyJ2Ijo0LCJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSJdLCJzIjoyNjc0MTMxODQyLCJhIjpbWzE4MCwwXSxbNTQwLDBdLFs4NTgsMF1dfQ) · [查看可扫码的原图](docs/duel-card.png)**
 
 把三次冲刺分给三只海鸥，你会成为「端水大师」。一整局没按？那就是「前排看客」。游戏按冲刺时机、分配对象和当时的持有情况生成 14 种趣味人格。点战报上的「人格卡」可查看依据、保存图片或复制邀请。
 
@@ -59,7 +69,7 @@
 
 ## 2–12 人聚会
 
-**[马上开抢](https://wind127.github.io/last-fry/)** · **[挑战 12 人奶茶局](https://wind127.github.io/last-fry/#m=eyJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSIsIuWHj-iCpeaYjuWkqSIsIuWFiOaLjeS4queFpyIsIuiYuOeCueeVquiMhCIsIuWQg-mlseS6hiIsIueVmee7meaIkSIsIuS4gOWPo-WwseWlvSIsIumalOWjgeahjCIsIuWwkeadpeeCuSJdLCJzIjoyNzA0LCJhIjpbXSwidiI6MiwidCI6IuWRqOS6lOWltuiMtuWxgCIsImciOjEsInAiOlswLDEsMiwzLDAsMSwyLDMsMCwxLDIsM119)** · [重看最后 0.1 秒翻盘](https://wind127.github.io/last-fry/replay.html) · [看经典局视频](https://wind127.github.io/last-fry/demo.mp4) · [下载单文件游戏](https://github.com/wind127/last-fry/raw/refs/heads/main/index.html)
+**[马上开抢](https://wind127.github.io/last-fry/)** · **[挑战 12 人奶茶局](https://wind127.github.io/last-fry/#m=eyJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSIsIuWHj-iCpeaYjuWkqSIsIuWFiOaLjeS4queFpyIsIuiYuOeCueeVquiMhCIsIuWQg-mlseS6hiIsIueVmee7meaIkSIsIuS4gOWPo-WwseWlvSIsIumalOWjgeahjCIsIuWwkeadpeeCuSJdLCJzIjoyNzA0LCJhIjpbXSwidiI6MiwidCI6IuWRqOS6lOWltuiMtuWxgCIsImciOjEsInAiOlswLDEsMiwzLDAsMSwyLDMsMCwxLDIsM119)** · [重看最后 0.1 秒翻盘](https://wind127.github.io/last-fry/replay.html) · [下载单文件游戏](https://github.com/wind127/last-fry/raw/refs/heads/main/index.html)
 
 [![十二只不同装扮的海鸥在沙滩上等开抢](./party.png)](https://wind127.github.io/last-fry/#m=eyJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSIsIuWHj-iCpeaYjuWkqSIsIuWFiOaLjeS4queFpyIsIuiYuOeCueeVquiMhCIsIuWQg-mlseS6hiIsIueVmee7meaIkSIsIuS4gOWPo-WwseWlvSIsIumalOWjgeahjCIsIuWwkeadpeeCuSJdLCJzIjoyNzA0LCJhIjpbXSwidiI6MiwidCI6IuWRqOS6lOWltuiMtuWxgCIsImciOjEsInAiOlswLDEsMiwzLDAsMSwyLDMsMCwxLDIsM119)
 
