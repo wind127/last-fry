@@ -19,15 +19,15 @@
 
 ## 一键部署
 
-**[下载 4.0.1 离线包](https://wind127.github.io/last-fry/docs/last-fry-4.0.1.zip)** · [更新说明](docs/RELEASE.md) · [文件校验值](docs/last-fry-4.0.1.sha256)
-
-解压后双击 `index.html` 开抢，或打开 `replay.html` 看压哨翻盘。聚会和同屏接力能离线玩，跨设备联机和扫码打开在线挑战需要网络。部署到静态网站时，把两个 HTML 放在同一目录即可。
-
 **一键部署 Prompt** · 复制给本机 AI 助手
 
 ```text
-在本机下载 https://github.com/wind127/last-fry 的 index.html，离线打开并点「开抢！」，确认赛后出现战报。
+按 https://github.com/wind127/last-fry 的 README「一键部署」安装完整离线包，保留进度，给我固定游戏入口和好友联机入口。
 ```
+
+1. [下载 4.0.1 离线包](https://wind127.github.io/last-fry/docs/last-fry-4.0.1.zip)，核对 [SHA-256](docs/last-fry-4.0.1.sha256)，解压到个人主目录的 `Apps/last-fry/`。保留游戏、示例回放、挑战卡、玩法说明与校验清单。[更新说明](docs/RELEASE.md)
+2. 双击 `index.html` 玩聚会局或同屏接力。以后用同一浏览器的普通窗口打开同一路径，保留收藏和擂台纪录。已有安装先备份，别移动原入口。部署时用独立浏览器配置检查主游戏、收藏重开和 `replay.html`，交付游戏文件的完整路径。
+3. **跨设备联机**　联网打开[好友房](https://wind127.github.io/last-fry/#rooms)，创建房间后保持房主页面在线。联机依赖 PeerJS 和 WebRTC，受限网络可能连不上。在线与离线进度各自保存。自建时只需在获授权的 HTTPS 静态站点上同目录放置两个 HTML。
 
 <p align="center">
   <a href="https://wind127.github.io/last-fry/#rooms"><img width="31%" src="docs/relay.png" alt="三人同屏接力的最高分榜"></a>
