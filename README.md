@@ -1,112 +1,115 @@
-# 最后一根薯条 🍟
+# The Last Fry 🍟
 
-**「你吃吧」在最后 0.1 秒叼走了薯条。要是你还留着一次冲刺呢？**
+**The gull named “You Have It” snatched the fry with 0.1 seconds left. What if you'd saved one more dash?**
 
-聚餐等菜，给四只海鸥换上朋友的外号，一部手机就能开抢。它们自己追着薯条跑，想帮谁就点谁的名字。**全桌共用三次机会，15 秒后见分晓。**
+[简体中文](README.zh-CN.md) · **[Play now](https://wind127.github.io/last-fry/)** · [20-second gameplay video](https://wind127.github.io/last-fry/demo.mp4) · [Change the ending](https://wind127.github.io/last-fry/replay.html) · [Host a room](https://wind127.github.io/last-fry/#rooms) · [Install offline](#install-offline)
 
-**[直接开抢](https://wind127.github.io/last-fry/)** · [看 20 秒实机视频](https://wind127.github.io/last-fry/demo.mp4) · [改写压哨翻盘](https://wind127.github.io/last-fry/replay.html) · [开好友房](https://wind127.github.io/last-fry/#rooms) · [一键部署](#一键部署)
+Waiting for dinner? Give four seagulls your friends' nicknames and put one phone on the table. The gulls chase the fry on their own. Tap a name to give that gull a dash. **Everyone shares three dashes. The winner gets the fry after 15 seconds.**
 
 <p align="center">
-  <a href="https://wind127.github.io/last-fry/"><img width="65%" src="preview.png" alt="四只海鸥盯着最后一根薯条，点击开抢"></a>
-  <a href="https://wind127.github.io/last-fry/replay.html"><img width="31%" src="report.png" alt="你吃吧在最后 0.1 秒反超的战报，点击重看这一局"></a>
+  <a href="https://wind127.github.io/last-fry/"><img width="65%" src="preview.png" alt="Four seagulls eye the last fry. Tap to play."></a>
+  <a href="https://wind127.github.io/last-fry/replay.html"><img width="31%" src="report.png" alt="You Have It takes the lead in the last 0.1 seconds. Tap for the replay."></a>
 </p>
 
-| 今晚和谁玩 | 怎么赢 |
+| Who's playing? | How to win |
 | --- | --- |
-| [一桌人，2–12 只海鸥](#212-人聚会) | 把朋友的外号填进去。大家共用三次冲刺，时间到时叼着薯条的那只赢。 |
-| [各玩各的手机](#好友房) | 发房间码，大家从同一开局挑战。拿得久有分，终场还叼着再奖 120 分。 |
-| [自己刷纪录](https://wind127.github.io/last-fry/#daily) | 控制红帽「我不饿」，试试超过示例的 332 分。每天北京时间零点换题。 |
+| [One table, 2–12 gulls](#party-mode-for-2-to-12-players) | Name the gulls after your friends. Share three dashes. Whoever has the fry when time runs out wins. |
+| [Everyone on their own phone](#rooms-for-friends) | Share a room code and play from the same start. Score points for possession, plus 120 if you finish with the fry. |
+| [Just you](https://wind127.github.io/last-fry/#daily) | Control the red-capped gull, “I'm Not Hungry,” and try to beat 332. A new challenge arrives at midnight Beijing time. |
 
-## 一键部署
+## Install offline
 
-**一键部署 Prompt** · 复制给本机 AI 助手
+**Give this prompt to a local AI assistant.**
 
 ```text
-按 https://github.com/wind127/last-fry 的 README「一键部署」安装完整离线包，保留进度，给我固定游戏入口和好友联机入口。
+Follow “Install offline” in the README at https://github.com/wind127/last-fry. Install the full offline package, keep my progress and give me permanent links to the local game and online rooms.
 ```
 
-1. [下载 4.0.1 离线包](https://wind127.github.io/last-fry/docs/last-fry-4.0.1.zip)，核对 [SHA-256](docs/last-fry-4.0.1.sha256)，解压到个人主目录的 `Apps/last-fry/`。保留游戏、示例回放、挑战卡、玩法说明与校验清单。[更新说明](docs/RELEASE.md)
-2. 双击 `index.html` 玩聚会局或同屏接力。以后用同一浏览器的普通窗口打开同一路径，保留收藏和擂台纪录。已有安装先备份，别移动原入口。部署时用独立浏览器配置检查主游戏、收藏重开和 `replay.html`，交付游戏文件的完整路径。
-3. **跨设备联机**　联网打开[好友房](https://wind127.github.io/last-fry/#rooms)，创建房间后保持房主页面在线。联机依赖 PeerJS 和 WebRTC，受限网络可能连不上。在线与离线进度各自保存。自建时只需在获授权的 HTTPS 静态站点上同目录放置两个 HTML。
+1. [Download the 4.0.1 offline package](https://wind127.github.io/last-fry/docs/last-fry-4.0.1.zip), check the [SHA-256 digest](docs/last-fry-4.0.1.sha256) and extract it to `Apps/last-fry/` under your home directory. Keep the game, sample replay, challenge card, instructions and checksum list. [Release notes](docs/RELEASE.md)
+2. Double-click `index.html` for party mode or a pass-and-play relay. Use the same path and a regular window in the same browser to keep your collection and daily records. Back up an existing installation and leave its launch path in place. Use a separate browser profile to verify the game, your collection after reopening and `replay.html`. Return the full path to the game.
+3. **Across devices**, open [Rooms](https://wind127.github.io/last-fry/#rooms) online and keep the host page open. Multiplayer uses PeerJS and WebRTC, which may fail on restricted networks. Online and offline progress are separate. To host your own copy, place both HTML files in the same directory on an HTTPS static site you control.
 
 <p align="center">
-  <a href="https://wind127.github.io/last-fry/#rooms"><img width="31%" src="docs/relay.png" alt="三人同屏接力的最高分榜"></a>
-  <a href="docs/duel-card.png"><img width="31%" src="docs/persona.png" alt="护薯镖师人格卡，点击查看原图"></a>
-  <a href="https://wind127.github.io/last-fry/#album"><img width="31%" src="docs/album.png" alt="七种海鸥装扮和解锁进度"></a>
+  <a href="https://wind127.github.io/last-fry/#rooms"><img width="31%" src="docs/relay.png" alt="Best scores in a three-player relay on one device"></a>
+  <a href="docs/duel-card.png"><img width="31%" src="docs/persona.png" alt="Fry Guardian personality card. Tap for the full image."></a>
+  <a href="https://wind127.github.io/last-fry/#album"><img width="31%" src="docs/album.png" alt="Seven gull outfits and progress toward unlocking them"></a>
 </p>
 
-## 好友房
+## Rooms for friends
 
-1. 房主点「好友房」，填昵称，选 5、15、30 或 60 分钟，点「创建联机房间」。复制邀请链接或亮出二维码。也可以告诉朋友 12 位房间码。
-2. 朋友打开链接、扫码，或在「加入朋友」里填码。取个不重名的昵称，再点「加入联机房间」。最多 12 个席位，进入后保留到本场结束。
-3. 每人独立挑战同一开局，控制「我不饿」冲刺。持有一秒得 60 分，终场还叼着加 120 分。截止前可反复玩，房主收到操作后重算成绩，榜单实时更新。只取个人最高分，同分按入场顺序排。点「回放」看朋友是怎么抢到的。
+1. The host opens **好友房**, enters a nickname, chooses 5, 15, 30 or 60 minutes and taps **创建联机房间** (Create room). Copy the invitation link, show the QR code or tell friends the 12-character room code.
+2. Friends open the link, scan the code or enter it under **加入朋友**. Pick a unique nickname and tap **加入联机房间** (Join room). A room holds up to 12 players. Each seat stays reserved until the session ends.
+3. Everyone plays independently from the same start and controls the dashes of “I'm Not Hungry” (我不饿). Earn 60 points per second of possession and another 120 for holding the fry at the end. Retry until the deadline. The host recalculates scores from submitted moves and the live leaderboard keeps each player's best result. Earlier arrivals win ties. Tap **回放** (Replay) to see how a friend did it.
 
-**房主需要保持页面在线**。收起房间可以继续玩其他模式，刷新或关闭房主页面会结束房间。选手断线后，可在原页面点「重新连接」。倒计时以房主为准，预留交分时间，最后 16 秒内不能再开新局。房间仅供朋友娱乐，房主可以修改自己的页面，复算无法保证对抗作弊。
+**Keep the host page online.** The host can minimize the room to play other modes, but refreshing or closing the page ends the session. Disconnected players can tap **重新连接** (Reconnect) on their original page. The host's timer sets the deadline. To leave time for submissions, new games close in the final 16 seconds. A host can modify their page, so score recalculation offers no guarantee against cheating. Play for fun with friends.
 
-联机使用 [PeerJS](https://peerjs.com/client/getting-started) 和 WebRTC，点击联机按钮才开始连接。连接可能向信令服务和其他参与者透露网络地址。房内成员能看到昵称、成绩和最佳局操作，请只和信任的朋友玩。受限网络可能连不上。坐在一起时，选「同屏接力」，在一台设备添加选手，点「上场」轮流挑战，断网也能玩。
+[PeerJS](https://peerjs.com/client/getting-started) and WebRTC connect only after you tap the multiplayer button. The signaling service and other players may see your network address. Room members can see nicknames, scores and moves from each player's best round. Play with people you trust. Restricted networks may block connections. If you're together, pick **同屏接力** (Pass and play), add players on one device and take turns by tapping **上场**. This also works offline.
 
-## 你是哪种海鸥？
+## What kind of seagull are you?
 
-**[查看收藏册](https://wind127.github.io/last-fry/#album) · [挑战「护薯镖师」的 405 分](https://wind127.github.io/last-fry/#m=eyJ2Ijo0LCJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSJdLCJzIjoyNjc0MTMxODQyLCJhIjpbWzE4MCwwXSxbNTQwLDBdLFs4NTgsMF1dfQ) · [查看可扫码的原图](docs/duel-card.png)**
+**[Open your collection](https://wind127.github.io/last-fry/#album) · [Beat the Fry Guardian's 405](https://wind127.github.io/last-fry/#m=eyJ2Ijo0LCJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSJdLCJzIjoyNjc0MTMxODQyLCJhIjpbWzE4MCwwXSxbNTQwLDBdLFs4NTgsMF1dfQ) · [View the full QR card](docs/duel-card.png)**
 
-把三次冲刺分给三只海鸥，你会成为「端水大师」。一整局没按？那就是「前排看客」。游戏按冲刺时机、分配对象和当时的持有情况生成 14 种趣味人格。点战报上的「人格卡」可查看依据、保存图片或复制邀请。
+Give your three dashes to three different gulls and you're the Peacemaker. Never tap at all? You're a Front-Row Spectator. The game chooses one of 14 playful personalities based on timing, which gulls you helped and who held the fry. Tap **人格卡** on the results screen to see why, save the image or copy an invitation.
 
-- **邀人进房**用房内链接或二维码。**分享自己的分数**用赛后挑战或人格卡。后者只还原这局比赛，房间结束以后仍能挑战，不带房间码和房内昵称。聚会局的二维码包含局名、选手昵称、专长和操作，请留意分享范围。扫码请用保存的原图。
-- 完成第一局解锁红巾忍者。累计 12 次冲刺、在每日擂台或好友房单局达到 320 分、参加至少六人的聚会等都能解锁新装扮。点首页的收藏册查看六个成就和七款造型。穿戴只改变本机的 1 号海鸥，回放在朋友的设备上使用对方选择的装扮。
-- 收藏进度留在当前浏览器，不上传、不跨设备同步。看回放不累计，禁用存储时只记到本页关闭。同屏接力共用一份收藏册。
+- **Invite players** with the room link or QR code. **Share a score** with a post-game challenge or personality card. A room challenge recreates the round after the room closes, without the room code or room nicknames. Party QR codes include the match name, player nicknames, specialties and moves. Check before sharing and use the saved full-size image for scanning.
+- Finish a game to unlock the Red Scarf Ninja. Use 12 dashes in total, score at least 320 in one daily or room game, or join a party with at least six players to unlock other outfits. The collection lists six achievements and seven looks. An outfit changes only gull 1 on your device. Friends see their own outfit in replays.
+- Collection progress stays in this browser. There are no uploads or cross-device sync. Replays don't count. With storage disabled, progress lasts only while the page stays open. Pass-and-play participants share one collection.
 
-## 每日擂台
+## Daily challenge
 
-**[今日擂台](https://wind127.github.io/last-fry/#daily) · [挑战 332 分](https://wind127.github.io/last-fry/#m=eyJ2IjozLCJkIjoiMjAyNi0xMi0xMiIsInMiOjI2NzQxMzE4NDIsIm4iOlsi5oiR5LiN6aW_Iiwi5L2g5ZCD5ZCnIiwi5oiR5bCx5bCd5bCdIiwi5oiR5Zyo5YeP6IKlIl0sImEiOltbMjA0LDBdLFs0NDAsMF0sWzg1OCwwXV19) · [和朋友组一局](https://wind127.github.io/last-fry/)**
+**[Today's challenge](https://wind127.github.io/last-fry/#daily) · Beat the sample score of 332 → [挑战 332 分](https://wind127.github.io/last-fry/#m=eyJ2IjozLCJkIjoiMjAyNi0xMi0xMiIsInMiOjI2NzQxMzE4NDIsIm4iOlsi5oiR5LiN6aW_Iiwi5L2g5ZCD5ZCnIiwi5oiR5bCx5bCd5bCdIiwi5oiR5Zyo5YeP6IKlIl0sImEiOltbMjA0LDBdLFs0NDAsMF0sWzg1OCwwXV19) · [Play with friends](https://wind127.github.io/last-fry/)**
 
 <p align="center">
-  <a href="https://wind127.github.io/last-fry/#daily"><img width="31%" src="docs/daily.png" alt="每日擂台规则"></a>
-  <img width="31%" src="docs/duel.png" alt="红帽冲刺与实时分差">
-  <img width="31%" src="docs/victory.png" alt="405 分的擂台战报">
+  <a href="https://wind127.github.io/last-fry/#daily"><img width="31%" src="docs/daily.png" alt="Daily challenge rules"></a>
+  <img width="31%" src="docs/duel.png" alt="The red-capped gull dashes as the live score gap changes">
+  <img width="31%" src="docs/victory.png" alt="A 405-point daily result">
 </p>
 
-每天北京时间零点换一局。所有人面对相同的开局，能操作的只有红帽「我不饿」。点红色按钮或按空格冲刺，三次机会共用 1.5 秒冷却。
+A new round starts every day at midnight Beijing time. Everyone gets the same opening. You control only the red-capped “I'm Not Hungry.” Tap the red button or press Space to dash. You have three dashes with a 1.5-second cooldown.
 
-- 持有每秒得 60 分，终场还叼着再加 120 分。500 分可以拿到「薯条之神」。计分用模拟步数，海报上的秒数仅作展示。
-- 赛后点「复制挑战链接」，朋友点「挑战分数」就能与同一天的你比赛。中途会显示同一时刻的分差，终场才加奖励。旧链接跨日仍能挑战。
-- 点「再刷一次」重试当前擂台，点「挑战此分」把刚刚的分数设为目标。重新打开当天的擂台可看自己最佳一局的回放。只观看别人的回放不会改写你的纪录。
-- 支持系统分享的在线浏览器还会显示「分享」。如果本机存储可用，游戏会保留最近写入的 14 个日期的最佳操作，不保存好友名单。禁用存储仍能玩，关闭页面后纪录可能丢失。
+- Score 60 points per second with the fry and 120 more if you finish with it. Score 500 for the “God of Fries” title. Scoring uses simulation steps. The seconds shown on the poster are for display.
+- Tap **复制挑战链接** (Copy challenge link) after a game. A friend can tap **挑战分数** to take on your score for that day. The live gap compares scores at the same instant. The bonus arrives only at the finish. Old links still work on later days.
+- Tap **再刷一次** to retry or **挑战此分** to target your last score. Reopen today's challenge to watch your best run. Watching someone else's replay leaves your record intact.
+- Online browsers with system sharing also show **分享**. If local storage works, the game keeps the best moves for the 14 most recently saved dates, without a friends list. You can play with storage disabled, but closing the page may lose your records.
 
 <details>
-<summary>如何超过示例的 332 分？</summary>
+<summary>How can I beat 332?</summary>
 
-只对上方链接中的那场比赛，试试在倒计时剩 12.0、6.0、0.7 秒时各冲一次。自动测试精确按在第 180、540、858 步，得到 405 分。手动操作稍有偏差也会改变结局。
+For the linked example only, try dashing with 12.0, 6.0 and 0.7 seconds left. Automated tests hit steps 180, 540 and 858 exactly for a score of 405. Even small timing differences can change the outcome.
+
 </details>
 
-## 2–12 人聚会
+## Party mode for 2 to 12 players
 
-**[马上开抢](https://wind127.github.io/last-fry/)** · **[挑战 12 人奶茶局](https://wind127.github.io/last-fry/#m=eyJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSIsIuWHj-iCpeaYjuWkqSIsIuWFiOaLjeS4queFpyIsIuiYuOeCueeVquiMhCIsIuWQg-mlseS6hiIsIueVmee7meaIkSIsIuS4gOWPo-WwseWlvSIsIumalOWjgeahjCIsIuWwkeadpeeCuSJdLCJzIjoyNzA0LCJhIjpbXSwidiI6MiwidCI6IuWRqOS6lOWltuiMtuWxgCIsImciOjEsInAiOlswLDEsMiwzLDAsMSwyLDMsMCwxLDIsM119)** · [重看最后 0.1 秒翻盘](https://wind127.github.io/last-fry/replay.html) · [单文件游戏](index.html)（点 **Download raw file**）
+**[Play now](https://wind127.github.io/last-fry/)** · **[Try the 12-player milk tea challenge](https://wind127.github.io/last-fry/#m=eyJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSIsIuWHj-iCpeaYjuWkqSIsIuWFiOaLjeS4queFpyIsIuiYuOeCueeVquiMhCIsIuWQg-mlseS6hiIsIueVmee7meaIkSIsIuS4gOWPo-WwseWlvSIsIumalOWjgeahjCIsIuWwkeadpeeCuSJdLCJzIjoyNzA0LCJhIjpbXSwidiI6MiwidCI6IuWRqOS6lOWltuiMtuWxgCIsImciOjEsInAiOlswLDEsMiwzLDAsMSwyLDMsMCwxLDIsM119)** · [Watch the final 0.1 seconds](https://wind127.github.io/last-fry/replay.html) · [Single-file game](index.html) (choose **Download raw file**)
 
-[![十二只不同装扮的海鸥在沙滩上等开抢](./party.png)](https://wind127.github.io/last-fry/#m=eyJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSIsIuWHj-iCpeaYjuWkqSIsIuWFiOaLjeS4queFpyIsIuiYuOeCueeVquiMhCIsIuWQg-mlseS6hiIsIueVmee7meaIkSIsIuS4gOWPo-WwseWlvSIsIumalOWjgeahjCIsIuWwkeadpeeCuSJdLCJzIjoyNzA0LCJhIjpbXSwidiI6MiwidCI6IuWRqOS6lOWltuiMtuWxgCIsImciOjEsInAiOlswLDEsMiwzLDAsMSwyLDMsMCwxLDIsM119)
+[![Twelve gulls in different outfits line up on the beach](./party.png)](https://wind127.github.io/last-fry/#m=eyJuIjpbIuaIkeS4jemlvyIsIuS9oOWQg-WQpyIsIuaIkeWwseWwneWwnSIsIuaIkeWcqOWHj-iCpSIsIuWHj-iCpeaYjuWkqSIsIuWFiOaLjeS4queFpyIsIuiYuOeCueeVquiMhCIsIuWQg-mlseS6hiIsIueVmee7meaIkSIsIuS4gOWPo-WwseWlvSIsIumalOWjgeahjCIsIuWwkeadpeeCuSJdLCJzIjoyNzA0LCJhIjpbXSwidiI6MiwidCI6IuWRqOS6lOWltuiMtuWxgCIsImciOjEsInAiOlswLDEsMiwzLDAsMSwyLDMsMCwxLDIsM119)
 
-1. 点「换玩法」选 2 到 12 位选手，自定义局名和外号。除了经典局、请奶茶、洗碗和买单，3.0 还加入了拿外卖、唱歌、拍照和发红包。约定由大家事先商量，游戏不会收款。
-2. 选手各有一套打扮。专长可换成追击、逃跑或冲刺，分别擅长追上对手、叼着薯条跑和延长冲刺。想比比纯运气，就让大家都选全能。
-3. 点「开抢！」，海鸥自动追逐。想帮谁就点底部的名字。键盘从左到右依次是 `1` 到 `9`、`0`、`-`、`=`。全场共享 3 次冲刺，每次间隔 1.5 秒。15 秒结束时，谁叼着薯条谁就赢。
+1. Tap **换玩法** (Change mode) to pick 2 to 12 players and customize the match name and nicknames. Alongside classic play, buying milk tea, washing up and paying the bill, 3.0 adds picking up takeout, singing, taking photos and sending red envelopes. Agree on any stakes beforehand. The game collects no money.
+2. Each player has a distinctive look. Choose pursuit for catching rivals, escape for running with the fry or dash for a longer burst. Set everyone to all-rounder for a game of chance.
+3. Tap **开抢！** and the gulls take off. Tap a name at the bottom to help a gull. The keyboard shortcuts from left to right are `1` through `9`, `0`, `-` and `=`. Everyone shares 3 dashes, 1.5 seconds apart. Whoever holds the fry at the end of 15 seconds wins.
 
-聚会模式可以同屏玩。可以当场围观，也可以把赛后挑战发给不在场的朋友。
+Gather around one screen or send a post-game challenge to someone who missed the party.
 
-## 同一局，能不能换个冠军？
+## Can you change the winner?
 
-打开[四人经典回放](https://wind127.github.io/last-fry/replay.html)，先看看「你吃吧」如何压哨反超。点「同局挑战」，等倒计时到 1.0 秒左右，再点一下「我不饿」。看看这次谁赢。
+Open the [four-player classic replay](https://wind127.github.io/last-fry/replay.html). Watch “You Have It” (你吃吧) steal the fry at the buzzer. Tap **同局挑战** (Same-round challenge), wait until about 1.0 second remains and tap **我不饿**. Who wins this time?
 
-- **同局挑战**保留开局、选手、专长和上次冠军。三次冲刺重新分配，换了冠军就挑战成功。「再抢一局」会换一个随机种子。
-- **慢镜头**以 0.4 倍速看最后一次易手。点「看回放」能看完整比赛。
-- **复制挑战链接**可让朋友重看你的比赛，或改写结局。在线版使用网址的片段，离线版可用「存回放网页」发送单文件。链接和文件都含局名、昵称、专长及冲刺记录，分享前请检查。
-- **保存战报图**会列出所有选手的持有时间和抢断次数。赢家按实际表现获得「压哨神嘴」「护薯大王」等称号。
-- **存视频**需要浏览器支持录制。保持页面在前台约 20 秒，再点「下载视频」。格式为 MP4 或 WebM。
+- **Same-round challenge** keeps the start, players, specialties and previous champion. Redistribute the three dashes and make a different gull win. **再抢一局** starts with a new random seed.
+- **Slow motion** shows the final turnover at 0.4× speed. Tap **看回放** to watch the entire match.
+- **Copy challenge link** lets friends relive your game or change the ending. The online edition uses the URL fragment. Offline, choose **存回放网页** to share a single file. Both include match name, nicknames, specialties and dash history. Check them before sharing.
+- **Save results image** lists each player's possession time and steals. Winners get performance-based titles such as “Buzzer Beater” and “Keeper of the Fry.”
+- **Save video** requires browser recording support. Keep the page in front for about 20 seconds, then tap **下载视频** to download an MP4 or WebM.
 
-## 修改与评测
+<a name="修改与评测"></a>
 
-下载 `index.html` 即可离线玩。HTML、CSS、JavaScript 和绘图都在这一个文件内。模拟每秒走 60 步。四人全能局沿用 `makeSim`，聚会规则在 `makePartySim`，选手绘制入口为 `drawPlayer`。
+## Development and evaluation
 
-**[4.0 社交版评测](./eval/RESULTS-4.md)** · [本轮计划](./eval/PLAN-4.md) · [3.0 每日擂台评测](./eval/RESULTS-3.md) · [2.0 评测与试玩方案](./eval/RESULTS-2.md) · [经典局评测](./eval/README.md)
+Download `index.html` to play offline. It contains the HTML, CSS, JavaScript and all drawing code. The simulation runs at 60 steps per second. Four all-rounders use `makeSim`, party rules live in `makePartySim` and `drawPlayer` draws the contestants.
 
-开发环境使用 Node.js 20 或更高版本。改动网页后，先同步示例回放，再跑测试。
+**[4.0 social evaluation](./eval/RESULTS-4.md)** · [Current plan](./eval/PLAN-4.md) · [3.0 daily challenge](./eval/RESULTS-3.md) · [2.0 tests and playtest plan](./eval/RESULTS-2.md) · [Classic evaluation](./eval/README.md)
+
+Use Node.js 20 or later. After changing the page, sync the sample replay before running tests.
 
 ```sh
 npm ci --ignore-scripts
@@ -116,8 +119,8 @@ npm run test:quick
 npm test
 ```
 
-快速检查覆盖规则、触控、布局、回放兼容、擂台和分享流程。完整评测还会实际录制并解码经典局、十二人局和每日擂台三段视频。专项评测可运行 `npm run test:party`、`npm run test:daily`、`npm run test:rooms`、`npm run test:cards` 或 `npm run test:collection`。
+Quick checks cover rules, touch input, layout, replay compatibility, the daily challenge and sharing. The full suite also records and decodes three videos covering classic, 12-player and daily games. For focused checks use `npm run test:party`, `npm run test:daily`, `npm run test:rooms`, `npm run test:cards` or `npm run test:collection`.
 
-常规评测不依赖公网。另运行 `npm run test:online`，通过公共信令服务为本次测试建立两份独立的浏览器会话，检查邀请、实时榜单、重连与散房。脚本不向其他人发送邀请。
+Regular checks run offline. The separate `npm run test:online` uses a public signaling service to connect two isolated browser sessions for invitations, live standings, reconnection and closing a room. The script sends no invitations to other people.
 
-只有更新内嵌库时才需要 `npm run sync:vendor`。它按锁文件打包 PeerJS 和二维码生成器，在 HTML 中保留许可声明，并同步示例回放。线上发布无需运行时构建。
+Use `npm run sync:vendor` only when updating embedded libraries. It bundles PeerJS and the QR generator from the lockfile, preserves license notices in the HTML and synchronizes the sample replay. Deployment needs no runtime build.
